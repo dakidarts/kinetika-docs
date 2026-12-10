@@ -62,6 +62,7 @@ jobs:
           python manage.py migrate --noinput
           python manage.py seed_site --refresh
           python manage.py createsuperuser --noinput --email "$DJANGO_SUPERUSER_EMAIL" || true
+          python manage.py shell -c "from apps.accounts.models import User; u=User.objects.get(email='$DJANGO_SUPERUSER_EMAIL'); u.role='owner'; u.display_name='KINETIKA Docs'; u.save()"
 
       - name: Capture screenshots
         working-directory: app
