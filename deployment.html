@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deployment · KINETIKA Docs</title>
+  <meta name="description" content="Deploy KINETIKA on the Dakidarts VPS: gunicorn 8063, nginx, demo and documentation hosts, scheduler and production checklist.">
+  <meta name="theme-color" content="#08080A">
+  <meta property="og:title" content="Deployment · KINETIKA Docs">
+  <meta property="og:description" content="Deploy KINETIKA on the Dakidarts VPS: gunicorn 8063, nginx, demo and documentation hosts, scheduler and production checklist.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/shots/public-home.jpg">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+  <header class="docs-topbar">
+    <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA <span style="font-family:var(--font-body);font-weight:400;font-size:.62rem;letter-spacing:.2em;color:var(--faint)">DOCS</span></a>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Manual</a><a href="content-studio.html">Studio</a><a href="commerce.html">Commerce</a><a href="licensing.html">Licensing</a><a href="deployment.html" aria-current="page">Deployment</a><a href="reference.html">Reference</a></nav>
+    <div class="docs-top-actions">
+      <span class="docs-version">v1.0.0</span>
+      <button class="docs-search-btn" type="button" data-search-open aria-label="Search documentation"><span aria-hidden="true">⌕</span> Search <span class="kbd">⌘K</span></button>
+      <a class="btn btn--solid btn--small" href="https://dakidarts.com/shop/kinetika" target="_blank" rel="noopener">Buy</a>
+      <button class="docs-menu-btn" type="button" data-menu-toggle aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  
+<div class="shell manual">
+  <nav class="manual-nav" aria-label="Manual"><div class="group">Get started</div><a href="installation.html">Installation</a><a href="deployment.html" class="is-active">Deployment</a><div class="group">Build</div><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a><a href="reference.html">Reference</a><div class="group">Ship</div><a href="licensing.html">Licensing & editions</a><a href="features.html">All features</a></nav>
+  <div class="prose">
+    <h2>Deployment</h2>
+    <p>The demo and these docs live on the shared Dakidarts VPS beside ZephAI and Perfumz.</p>
+    <table><thead><tr><th>Surface</th><th>Value</th></tr></thead><tbody>
+      <tr><td>App directory</td><td><code>/home/dakid/djapps/kinetika</code></td></tr>
+      <tr><td>Gunicorn</td><td><code>127.0.0.1:8063</code></td></tr>
+      <tr><td>Demo</td><td>https://demo-kinetika.dakidarts.com</td></tr>
+      <tr><td>Docs</td><td>https://kinetika.dakidarts.com</td></tr>
+    </tbody></table>
+    <h3>Release the demo</h3>
+    <pre><code>./deploy/demo/release.sh</code></pre>
+    <p>Tests → demo distribution → rsync → migrate → seed → collectstatic → restart. Set <code>SKIP_TESTS=1</code> only when you mean it.</p>
+    <h3>Server pieces</h3>
+    <ul>
+      <li><code>deploy/gunicorn.service</code> – systemd unit, three workers.</li>
+      <li><code>deploy/nginx.conf</code> – demo proxy and docs static server with TLS.</li>
+      <li><code>deploy/kinetika-scheduler.timer</code> – drains campaign email and prunes analytics every five minutes.</li>
+      <li><code>deploy/healthcheck.sh</code> – probes <code>/healthz</code>.</li>
+    </ul>
+    <h3>Production checklist</h3>
+    <ul>
+      <li><code>DJANGO_DEBUG=false</code>, a long random <code>DJANGO_SECRET_KEY</code>, real hosts and CSRF origins.</li>
+      <li>HTTPS + secure cookies; PostgreSQL for busy shops.</li>
+      <li>Email provider tested; payment webhooks pointed at your domain.</li>
+      <li>Backups for database, media and <code>SECRET_KEY</code>.</li>
+    </ul>
+  </div>
+</div>
+
+  <footer class="docs-footer">
+    <div class="shell">
+      <div class="docs-footer__grid">
+        <div>
+          <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA</a>
+          <p style="color:var(--muted);font-size:.8rem;max-width:34ch;margin-top:.7rem">The manual for the KINETIKA studio platform: content, commerce, services, email and the Space console.</p>
+          <p class="mono-label" style="margin-top:1rem">Independent design practice / Lagos + remote</p>
+        </div>
+        <div><h3>Product</h3><a href="index.html">Overview</a><a href="features.html">Features</a><a href="reference.html">Reference</a><a href="licensing.html">Editions</a></div><div><h3>Manual</h3><a href="installation.html">Installation</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a><a href="deployment.html">Deployment</a></div><div><h3>Dakidarts</h3><a href="https://dakidarts.com">dakidarts.com</a><a href="https://demo-kinetika.dakidarts.com">Live demo</a><a href="https://www.codester.com/">Codester</a></div>
+      </div>
+      <div class="docs-footer__bottom">
+        <span>© <span data-year>2026</span> KINETIKA. All rights reserved.</span>
+        <span>Built with Django. Documentation generated from the source tree.</span>
+      </div>
+    </div>
+  </footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close">✕ Close</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous">←</button>
+    <img src="" alt="">
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next">→</button>
+    <div class="lightbox__caption" data-lightbox-caption></div>
+  </div>
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-panel">
+      <div class="search-panel__head">
+        <span aria-hidden="true">⌕</span>
+        <input id="docs-search-input" type="search" placeholder="Search blocks, payments, licensing…" autocomplete="off" aria-label="Search documentation">
+        <button class="btn btn--small" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results"></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

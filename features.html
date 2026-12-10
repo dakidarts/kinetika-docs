@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features · KINETIKA Docs</title>
+  <meta name="description" content="Every system in KINETIKA: the visual CMS, digital shop, services workspace, Email Studio, support desk, analytics and licensing.">
+  <meta name="theme-color" content="#08080A">
+  <meta property="og:title" content="Features · KINETIKA Docs">
+  <meta property="og:description" content="Every system in KINETIKA: the visual CMS, digital shop, services workspace, Email Studio, support desk, analytics and licensing.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/shots/public-home.jpg">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+  <header class="docs-topbar">
+    <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA <span style="font-family:var(--font-body);font-weight:400;font-size:.62rem;letter-spacing:.2em;color:var(--faint)">DOCS</span></a>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html" aria-current="page">Features</a><a href="installation.html">Manual</a><a href="content-studio.html">Studio</a><a href="commerce.html">Commerce</a><a href="licensing.html">Licensing</a><a href="deployment.html">Deployment</a><a href="reference.html">Reference</a></nav>
+    <div class="docs-top-actions">
+      <span class="docs-version">v1.0.0</span>
+      <button class="docs-search-btn" type="button" data-search-open aria-label="Search documentation"><span aria-hidden="true">⌕</span> Search <span class="kbd">⌘K</span></button>
+      <a class="btn btn--solid btn--small" href="https://dakidarts.com/shop/kinetika" target="_blank" rel="noopener">Buy</a>
+      <button class="docs-menu-btn" type="button" data-menu-toggle aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  
+<section class="page-hero"><div class="shell"><div class="crumbs"><a href="index.html">Docs</a> / Features</div><span class="eyebrow">The whole product</span><h1>EVERY SYSTEM, <em>WIRED</em>.</h1><p>No mock-ups and no dead ends: every surface below is backed by a model, a service, a view and tests in this source tree.</p></div></section>
+
+  <section class="docs-section docs-section--surface">
+    <div class="shell">
+      <div class="section-top">
+        <div><span class="eyebrow">Content</span><h2 style="margin-top:.8rem">A CMS THAT FEELS LIKE A <em>TOOL</em>.</h2></div>
+        <div><span class="section-index">01</span><p>The editor follows the theme-editor model: layers, canvas, inspector, topbar.</p></div>
+      </div>
+      
+    <div class="grid grid--2">
+      <div class="tile"><h3>Block registry</h3><p>40+ section types defined once in Python and rendered from templates. The inspector is generated from the same schema.</p></div>
+      <div class="tile"><h3>Draft → publish snapshots</h3><p>Editing never leaks to the public site. Publishing copies the document, writes a revision and updates the live page.</p></div>
+    </div>
+    <div class="shots" style="margin-top:1rem">
+      <figure class="shot shot--full"><img src="assets/shots/space-studio.jpg" alt="Content Studio" loading="lazy"><figcaption>Content Studio</figcaption><button type="button" data-lightbox="assets/shots/space-studio.jpg" data-caption="Content Studio" aria-label="Open Content Studio"></button></figure>
+      <figure class="shot shot--wide"><img src="assets/shots/space-pages.jpg" alt="Page management" loading="lazy"><figcaption>Page management</figcaption><button type="button" data-lightbox="assets/shots/space-pages.jpg" data-caption="Page management" aria-label="Open Page management"></button></figure>
+      <figure class="shot shot--wide"><img src="assets/shots/space-settings.jpg" alt="Branding and theme tokens" loading="lazy"><figcaption>Branding and theme tokens</figcaption><button type="button" data-lightbox="assets/shots/space-settings.jpg" data-caption="Branding and theme tokens" aria-label="Open Branding and theme tokens"></button></figure>
+    </div>
+    </div>
+  </section>
+
+  <section class="docs-section">
+    <div class="shell">
+      <div class="section-top">
+        <div><span class="eyebrow">Commerce</span><h2 style="margin-top:.8rem">SELL FILES, NOT <em>PROMISES</em>.</h2></div>
+        <div><span class="section-index">02</span><p>Cart to webhook to download.</p></div>
+      </div>
+      
+    <div class="grid grid--3">
+      <div class="tile"><h3>Checkout</h3><p>Session carts, coupons, tax, order snapshots and three payment providers.</p></div>
+      <div class="tile"><h3>Webhooks</h3><p>Stripe HMAC, PayPal verification, Flutterwave v4 signatures. Events are stored once.</p></div>
+      <div class="tile"><h3>Downloads</h3><p>Tokenised entitlements with limits, expiry, logs and refund deactivation.</p></div>
+    </div>
+    <div class="shots" style="margin-top:1rem"><figure class="shot shot--wide"><img src="assets/shots/public-product.jpg" alt="Shop archive" loading="lazy"><figcaption>Shop archive</figcaption><button type="button" data-lightbox="assets/shots/public-product.jpg" data-caption="Shop archive" aria-label="Open Shop archive"></button></figure><figure class="shot shot--wide"><img src="assets/shots/space-orders.jpg" alt="Orders in Space" loading="lazy"><figcaption>Orders in Space</figcaption><button type="button" data-lightbox="assets/shots/space-orders.jpg" data-caption="Orders in Space" aria-label="Open Orders in Space"></button></figure></div>
+    </div>
+  </section>
+
+  <section class="docs-section docs-section--surface">
+    <div class="shell">
+      <div class="section-top">
+        <div><span class="eyebrow">Business</span><h2 style="margin-top:.8rem">THE STUDIO <em>BEHIND</em> THE SITE.</h2></div>
+        <div><span class="section-index">03</span><p>Services, email and support in the same console.</p></div>
+      </div>
+      
+    <div class="grid grid--2">
+      <div class="tile"><i aria-hidden="true">◫</i><h3>Services workspace</h3><p>Inquiries, engagements, milestones, deliverables, proposals, invoices, contracts and hiring pipelines.</p></div>
+      <div class="tile"><i aria-hidden="true">↗</i><h3>Email Studio</h3><p>WYSIWYG editing, merge tags, device previews, campaign queueing and open/click tracking.</p></div>
+      <div class="tile"><i aria-hidden="true">◎</i><h3>Support desk</h3><p>Contact inbox, numbered tickets, threaded messages, internal notes and canned responses.</p></div>
+      <div class="tile"><i aria-hidden="true">◨</i><h3>Analytics</h3><p>Hashed-IP sessions, page views, events, search terms and retention pruning.</p></div>
+    </div>
+    <div class="shots" style="margin-top:1rem"><figure class="shot shot--full"><img src="assets/shots/space-email-studio.jpg" alt="Email Studio" loading="lazy"><figcaption>Email Studio</figcaption><button type="button" data-lightbox="assets/shots/space-email-studio.jpg" data-caption="Email Studio" aria-label="Open Email Studio"></button></figure><figure class="shot shot--wide"><img src="assets/shots/space-analytics.jpg" alt="Analytics" loading="lazy"><figcaption>Analytics</figcaption><button type="button" data-lightbox="assets/shots/space-analytics.jpg" data-caption="Analytics" aria-label="Open Analytics"></button></figure></div>
+    </div>
+  </section>
+
+  <section class="docs-section">
+    <div class="shell">
+      <div class="section-top">
+        <div><span class="eyebrow">Platform</span><h2 style="margin-top:.8rem">BORING WHERE IT <em>COUNTS</em>.</h2></div>
+        <div><span class="section-index">04</span><p>Security, storage and the boring parts done properly.</p></div>
+      </div>
+      
+    <div class="grid grid--3">
+      <div class="tile"><h3>UUID4 everywhere</h3><p>Opaque dashboard URLs and no integer IDs in the API.</p></div>
+      <div class="tile"><h3>Encrypted credentials</h3><p>Dashboard-entered secrets are encrypted with a key derived from SECRET_KEY.</p></div>
+      <div class="tile"><h3>Dark + light</h3><p>Both themes are token-driven for the public site and Space.</p></div>
+      <div class="tile"><h3>Six languages</h3><p>en / fr / es / de / pt / ar with RTL support and manual translations.</p></div>
+      <div class="tile"><h3>Media + CDN</h3><p>Local in development, S3 + CloudFront in production, private files kept private.</p></div>
+      <div class="tile"><h3>Tested</h3><p>82 automated tests across CMS, commerce, webhooks, licensing, permissions and public pages.</p></div>
+    </div>
+    </div>
+  </section>
+
+  <footer class="docs-footer">
+    <div class="shell">
+      <div class="docs-footer__grid">
+        <div>
+          <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA</a>
+          <p style="color:var(--muted);font-size:.8rem;max-width:34ch;margin-top:.7rem">The manual for the KINETIKA studio platform: content, commerce, services, email and the Space console.</p>
+          <p class="mono-label" style="margin-top:1rem">Independent design practice / Lagos + remote</p>
+        </div>
+        <div><h3>Product</h3><a href="index.html">Overview</a><a href="features.html">Features</a><a href="reference.html">Reference</a><a href="licensing.html">Editions</a></div><div><h3>Manual</h3><a href="installation.html">Installation</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a><a href="deployment.html">Deployment</a></div><div><h3>Dakidarts</h3><a href="https://dakidarts.com">dakidarts.com</a><a href="https://demo-kinetika.dakidarts.com">Live demo</a><a href="https://www.codester.com/">Codester</a></div>
+      </div>
+      <div class="docs-footer__bottom">
+        <span>© <span data-year>2026</span> KINETIKA. All rights reserved.</span>
+        <span>Built with Django. Documentation generated from the source tree.</span>
+      </div>
+    </div>
+  </footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close">✕ Close</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous">←</button>
+    <img src="" alt="">
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next">→</button>
+    <div class="lightbox__caption" data-lightbox-caption></div>
+  </div>
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-panel">
+      <div class="search-panel__head">
+        <span aria-hidden="true">⌕</span>
+        <input id="docs-search-input" type="search" placeholder="Search blocks, payments, licensing…" autocomplete="off" aria-label="Search documentation">
+        <button class="btn btn--small" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results"></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

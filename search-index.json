@@ -1,0 +1,367 @@
+[
+ {
+  "title": "Overview",
+  "url": "index.html",
+  "text": "ything you need to install, run and customise the KINETIKA studio platform: the Content Studio, the shop, the services workspace, email, support, analytics and the Space console. Read the manual See every feature Live demo ↗ 40+ Sections in the Studio 6 Langua"
+ },
+ {
+  "title": "Overview",
+  "url": "index.html",
+  "text": "KINETIKA · Documentation · v1.0.0 THE MANUAL FOR MOTION . Everything you need to install, run and customise the KINETIKA studio platform: the Content Studio, the shop, the services workspace, email, support, analytics and the Space console. Read the manual See"
+ },
+ {
+  "title": "Features",
+  "url": "features.html",
+  "text": "e. Publishing copies the document, writes a revision and updates the live page. Content Studio Page management Branding and theme tokens Commerce SELL FILES, NOT PROMISES . 02 Cart to webhook to download. Checkout Session carts, coupons, tax, order snapshots a"
+ },
+ {
+  "title": "Features",
+  "url": "features.html",
+  "text": "Docs / Features The whole product EVERY SYSTEM, WIRED . No mock-ups and no dead ends: every surface below is backed by a model, a service, a view and tests in this source tree. Content A CMS THAT FEELS LIKE A TOOL . 01 The editor follows the theme-editor model"
+ },
+ {
+  "title": "Installation",
+  "url": "installation.html",
+  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Installation KINETIKA needs Python 3.11 to 3.14 and no build tooling. SQLite is the default database; PostgreSQL is one environment variable away"
+ },
+ {
+  "title": "Installation",
+  "url": "installation.html",
+  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Installation KINETIKA needs Python 3.11 to 3.14 and no build tooling. SQLite is the default database; PostgreSQL is one environment variable away"
+ },
+ {
+  "title": "Content Studio",
+  "url": "content-studio.html",
+  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Content Studio A visual editor for every public page. It is a Shopify-style theme editor: layers on the left, a live canvas in the middle, an ins"
+ },
+ {
+  "title": "Content Studio",
+  "url": "content-studio.html",
+  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Content Studio A visual editor for every public page. It is a Shopify-style theme editor: layers on the left, a live canvas in the middle, an ins"
+ },
+ {
+  "title": "Commerce",
+  "url": "commerce.html",
+  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Commerce KINETIKA sells digital files: source kits, templates and type. The flow is cart → checkout → provider → signed webhook → download entitl"
+ },
+ {
+  "title": "Commerce",
+  "url": "commerce.html",
+  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Commerce KINETIKA sells digital files: source kits, templates and type. The flow is cart → checkout → provider → signed webhook → download entitl"
+ },
+ {
+  "title": "Licensing",
+  "url": "licensing.html",
+  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Licensing and editions One codebase, three editions. The edition marker in config/edition.py is rewritten by scripts/build_distribution.py ; no f"
+ },
+ {
+  "title": "Licensing",
+  "url": "licensing.html",
+  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Licensing and editions One codebase, three editions. The edition marker in config/edition.py is rewritten by scripts/build_distribution.py ; no f"
+ },
+ {
+  "title": "Deployment",
+  "url": "deployment.html",
+  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Deployment The demo and these docs live on the shared Dakidarts VPS beside ZephAI and Perfumz. Surface Value App directory /home/dakid/djapps/kin"
+ },
+ {
+  "title": "Deployment",
+  "url": "deployment.html",
+  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Deployment The demo and these docs live on the shared Dakidarts VPS beside ZephAI and Perfumz. Surface Value App directory /home/dakid/djapps/kin"
+ },
+ {
+  "title": "Reference",
+  "url": "reference.html",
+  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Reference Block categories Category Blocks Opening hero-home, marquee, page-hero Editorial about-intro, stats-strip, process-grid, timeline, faq,"
+ },
+ {
+  "title": "Reference",
+  "url": "reference.html",
+  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Reference Block categories Category Blocks Opening hero-home, marquee, page-hero Editorial about-intro, stats-strip, process-grid, timeline, faq,"
+ },
+ {
+  "title": "Content Studio",
+  "url": "index.html",
+  "text": "Content Studio"
+ },
+ {
+  "title": "Commerce",
+  "url": "index.html",
+  "text": "Commerce"
+ },
+ {
+  "title": "Services",
+  "url": "index.html",
+  "text": "Services"
+ },
+ {
+  "title": "Newsletter + Email Studio",
+  "url": "index.html",
+  "text": "Newsletter + Email Studio"
+ },
+ {
+  "title": "Support",
+  "url": "index.html",
+  "text": "Support"
+ },
+ {
+  "title": "Analytics",
+  "url": "index.html",
+  "text": "Analytics"
+ },
+ {
+  "title": "Media library",
+  "url": "index.html",
+  "text": "Media library"
+ },
+ {
+  "title": "Licensing",
+  "url": "index.html",
+  "text": "Licensing"
+ },
+ {
+  "title": "Six languages",
+  "url": "index.html",
+  "text": "Six languages"
+ },
+ {
+  "title": "Direct",
+  "url": "index.html",
+  "text": "Direct"
+ },
+ {
+  "title": "Marketplace",
+  "url": "index.html",
+  "text": "Marketplace"
+ },
+ {
+  "title": "Public preview",
+  "url": "index.html",
+  "text": "Public preview"
+ },
+ {
+  "title": "Install the dependencies",
+  "url": "index.html",
+  "text": "Install the dependencies"
+ },
+ {
+  "title": "Migrate and seed",
+  "url": "index.html",
+  "text": "Migrate and seed"
+ },
+ {
+  "title": "Create the owner",
+  "url": "index.html",
+  "text": "Create the owner"
+ },
+ {
+  "title": "Configure the outside world",
+  "url": "index.html",
+  "text": "Configure the outside world"
+ },
+ {
+  "title": "Compose and publish",
+  "url": "index.html",
+  "text": "Compose and publish"
+ },
+ {
+  "title": "Block registry",
+  "url": "index.html",
+  "text": "Block registry"
+ },
+ {
+  "title": "Draft → publish snapshots",
+  "url": "index.html",
+  "text": "Draft → publish snapshots"
+ },
+ {
+  "title": "Checkout",
+  "url": "index.html",
+  "text": "Checkout"
+ },
+ {
+  "title": "Webhooks",
+  "url": "index.html",
+  "text": "Webhooks"
+ },
+ {
+  "title": "Downloads",
+  "url": "index.html",
+  "text": "Downloads"
+ },
+ {
+  "title": "Services workspace",
+  "url": "index.html",
+  "text": "Services workspace"
+ },
+ {
+  "title": "Email Studio",
+  "url": "index.html",
+  "text": "Email Studio"
+ },
+ {
+  "title": "Support desk",
+  "url": "index.html",
+  "text": "Support desk"
+ },
+ {
+  "title": "Analytics",
+  "url": "index.html",
+  "text": "Analytics"
+ },
+ {
+  "title": "UUID4 everywhere",
+  "url": "index.html",
+  "text": "UUID4 everywhere"
+ },
+ {
+  "title": "Encrypted credentials",
+  "url": "index.html",
+  "text": "Encrypted credentials"
+ },
+ {
+  "title": "Dark + light",
+  "url": "index.html",
+  "text": "Dark + light"
+ },
+ {
+  "title": "Six languages",
+  "url": "index.html",
+  "text": "Six languages"
+ },
+ {
+  "title": "Media + CDN",
+  "url": "index.html",
+  "text": "Media + CDN"
+ },
+ {
+  "title": "Tested",
+  "url": "index.html",
+  "text": "Tested"
+ },
+ {
+  "title": "1. Create the environment",
+  "url": "index.html",
+  "text": "1. Create the environment"
+ },
+ {
+  "title": "2. Migrate and seed",
+  "url": "index.html",
+  "text": "2. Migrate and seed"
+ },
+ {
+  "title": "3. Create the owner",
+  "url": "index.html",
+  "text": "3. Create the owner"
+ },
+ {
+  "title": "4. Run",
+  "url": "index.html",
+  "text": "4. Run"
+ },
+ {
+  "title": "Tests",
+  "url": "index.html",
+  "text": "Tests"
+ },
+ {
+  "title": "Core concepts",
+  "url": "index.html",
+  "text": "Core concepts"
+ },
+ {
+  "title": "Editor features",
+  "url": "index.html",
+  "text": "Editor features"
+ },
+ {
+  "title": "Template parts",
+  "url": "index.html",
+  "text": "Template parts"
+ },
+ {
+  "title": "Publishing",
+  "url": "index.html",
+  "text": "Publishing"
+ },
+ {
+  "title": "API",
+  "url": "index.html",
+  "text": "API"
+ },
+ {
+  "title": "Payment providers",
+  "url": "index.html",
+  "text": "Payment providers"
+ },
+ {
+  "title": "Orders",
+  "url": "index.html",
+  "text": "Orders"
+ },
+ {
+  "title": "Downloads",
+  "url": "index.html",
+  "text": "Downloads"
+ },
+ {
+  "title": "Coupons, reviews, wishlists",
+  "url": "index.html",
+  "text": "Coupons, reviews, wishlists"
+ },
+ {
+  "title": "Dakidarts enforcement",
+  "url": "index.html",
+  "text": "Dakidarts enforcement"
+ },
+ {
+  "title": "Codester",
+  "url": "index.html",
+  "text": "Codester"
+ },
+ {
+  "title": "Demo",
+  "url": "index.html",
+  "text": "Demo"
+ },
+ {
+  "title": "Building archives",
+  "url": "index.html",
+  "text": "Building archives"
+ },
+ {
+  "title": "Release the demo",
+  "url": "index.html",
+  "text": "Release the demo"
+ },
+ {
+  "title": "Server pieces",
+  "url": "index.html",
+  "text": "Server pieces"
+ },
+ {
+  "title": "Production checklist",
+  "url": "index.html",
+  "text": "Production checklist"
+ },
+ {
+  "title": "Block categories",
+  "url": "index.html",
+  "text": "Block categories"
+ },
+ {
+  "title": "Space surfaces",
+  "url": "index.html",
+  "text": "Space surfaces"
+ },
+ {
+  "title": "Editor API",
+  "url": "index.html",
+  "text": "Editor API"
+ },
+ {
+  "title": "Stack",
+  "url": "index.html",
+  "text": "Stack"
+ }
+]
