@@ -1,0 +1,83 @@
+name: Refresh documentation screenshots
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "assets/docs.css"
+      - "assets/docs.js"
+      - "tools/build_docs.py"
+      - ".github/workflows/refresh-screenshots.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-screenshots
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_DEBUG: "true"
+      DJANGO_SECRET_KEY: ci-docs-only-secret-key-not-for-production
+      DJANGO_SUPERUSER_EMAIL: docs@example.com
+      DJANGO_SUPERUSER_PASSWORD: docs-ci-password
+      KINETIKA_DOCS_EMAIL: docs@example.com
+      KINETIKA_DOCS_PASSWORD: docs-ci-password
+    steps:
+      - name: Check out the documentation
+        uses: actions/checkout@v4
+
+      - name: Check out the KINETIKA application
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.KINETIKA_APP_REPOSITORY }}
+          ref: ${{ vars.KINETIKA_APP_REF || 'main' }}
+          path: app
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements-dev.txt
+
+      - name: Install dependencies
+        working-directory: app
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+
+      - name: Prepare demo content
+        working-directory: app
+        run: |
+          python manage.py migrate --noinput
+          python manage.py seed_site --refresh
+          python manage.py createsuperuser --noinput --email "$DJANGO_SUPERUSER_EMAIL" || true
+
+      - name: Capture screenshots
+        working-directory: app
+        run: python scripts/capture_docs.py --shots-dir "$GITHUB_WORKSPACE/assets/shots"
+
+      - name: Rebuild the documentation
+        run: python tools/build_docs.py
+
+      - name: Commit refreshed documentation
+        run: |
+          git config user.name "kidddevs"
+          git config user.email "project@dakidarts.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Documentation is already fresh."
+          else
+            git commit -m "docs: refresh screenshots from ${GITHUB_SHA::7}"
+            git push
+          fi
