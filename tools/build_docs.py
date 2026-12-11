@@ -273,7 +273,7 @@ FEATURES = f"""
       <div class="tile"><h3>Dark + light</h3><p>Both themes are token-driven for the public site and Space.</p></div>
       <div class="tile"><h3>Six languages</h3><p>en / fr / es / de / pt / ar with RTL support and manual translations.</p></div>
       <div class="tile"><h3>Media + CDN</h3><p>Local in development, S3 + CloudFront in production, private files kept private.</p></div>
-      <div class="tile"><h3>Tested</h3><p>402 automated tests (390 unit/integration + 12 browser E2E) across CMS, commerce, webhooks, licensing, permissions and public pages.</p></div>
+      <div class="tile"><h3>Tested</h3><p>403 automated tests (391 unit/integration + 12 browser E2E) across CMS, commerce, webhooks, licensing, permissions and public pages.</p></div>
     </div>''')}
 """
 
