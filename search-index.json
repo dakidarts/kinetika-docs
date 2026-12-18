@@ -7,12 +7,12 @@
  {
   "title": "Overview",
   "url": "index.html",
-  "text": "KINETIKA · Documentation · v1.0.0 THE MANUAL FOR MOTION . Everything you need to install, run and customise the KINETIKA studio platform: the Content Studio, the shop, the services workspace, email, support, analytics and the Space console. Read the manual See"
+  "text": "KINETIKA · Documentation · v1.1.0 THE MANUAL FOR MOTION . Everything you need to install, run and customise the KINETIKA studio platform: the Content Studio, the shop, the services workspace, email, support, analytics and the Space console. Read the manual See"
  },
  {
   "title": "Features",
   "url": "features.html",
-  "text": "e. Publishing copies the document, writes a revision and updates the live page. Content Studio Page management Branding and theme tokens Commerce SELL FILES, NOT PROMISES . 02 Cart to webhook to download. Checkout Session carts, coupons, tax, order snapshots a"
+  "text": "Studio, Email Studio and Banner Studio image fields: search, upload and select. Content Studio Page management Branding and theme tokens Commerce SELL FILES, NOT PROMISES . 02 Cart to webhook to download. Checkout Session carts, coupons, tax, order snapshots a"
  },
  {
   "title": "Features",
@@ -22,62 +22,82 @@
  {
   "title": "Installation",
   "url": "installation.html",
-  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Installation KINETIKA needs Python 3.11 to 3.14 and no build tooling. SQLite is the default database; PostgreSQL is one environment variable away"
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Installation KINETIKA needs Python 3.11 to 3.14 and no build tooling. SQLite is the default database; PostgreSQL is"
  },
  {
   "title": "Installation",
   "url": "installation.html",
-  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Installation KINETIKA needs Python 3.11 to 3.14 and no build tooling. SQLite is the default database; PostgreSQL is one environment variable away"
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Installation KINETIKA needs Python 3.11 to 3.14 and no build tooling. SQLite is the default database; PostgreSQL is"
  },
  {
   "title": "Content Studio",
   "url": "content-studio.html",
-  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Content Studio A visual editor for every public page. It is a Shopify-style theme editor: layers on the left, a live canvas in the middle, an ins"
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Content Studio A visual editor for every public page. It is a Shopify-style theme editor: layers on the left, a liv"
  },
  {
   "title": "Content Studio",
   "url": "content-studio.html",
-  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Content Studio A visual editor for every public page. It is a Shopify-style theme editor: layers on the left, a live canvas in the middle, an ins"
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Content Studio A visual editor for every public page. It is a Shopify-style theme editor: layers on the left, a liv"
+ },
+ {
+  "title": "Email & Banner Studio",
+  "url": "email-studio.html",
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Email Studio Space → Email templates (or Campaigns) opens the same block-based editor used by the Content Studio. T"
+ },
+ {
+  "title": "Email & Banner Studio",
+  "url": "email-studio.html",
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Email Studio Space → Email templates (or Campaigns) opens the same block-based editor used by the Content Studio. T"
+ },
+ {
+  "title": "Media library",
+  "url": "media-library.html",
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Media library Space → Media is the shared home of every image, video, document, archive and font used by the site, "
+ },
+ {
+  "title": "Media library",
+  "url": "media-library.html",
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Media library Space → Media is the shared home of every image, video, document, archive and font used by the site, "
  },
  {
   "title": "Commerce",
   "url": "commerce.html",
-  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Commerce KINETIKA sells digital files: source kits, templates and type. The flow is cart → checkout → provider → signed webhook → download entitl"
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Commerce KINETIKA sells digital files: source kits, templates and type. The flow is cart → checkout → provider → si"
  },
  {
   "title": "Commerce",
   "url": "commerce.html",
-  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Commerce KINETIKA sells digital files: source kits, templates and type. The flow is cart → checkout → provider → signed webhook → download entitl"
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Commerce KINETIKA sells digital files: source kits, templates and type. The flow is cart → checkout → provider → si"
  },
  {
   "title": "Licensing",
   "url": "licensing.html",
-  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Licensing and editions One codebase, three editions. The edition marker in config/edition.py is rewritten by scripts/build_distribution.py ; no f"
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Licensing and editions One codebase, three editions. The edition marker in config/edition.py is rewritten by script"
  },
  {
   "title": "Licensing",
   "url": "licensing.html",
-  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Licensing and editions One codebase, three editions. The edition marker in config/edition.py is rewritten by scripts/build_distribution.py ; no f"
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Licensing and editions One codebase, three editions. The edition marker in config/edition.py is rewritten by script"
  },
  {
   "title": "Deployment",
   "url": "deployment.html",
-  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Deployment The demo and these docs live on the shared Dakidarts VPS beside ZephAI and Perfumz. Surface Value App directory /home/dakid/djapps/kin"
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Deployment The demo and these docs live on the shared Dakidarts VPS beside ZephAI and Perfumz. Surface Value App di"
  },
  {
   "title": "Deployment",
   "url": "deployment.html",
-  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Deployment The demo and these docs live on the shared Dakidarts VPS beside ZephAI and Perfumz. Surface Value App directory /home/dakid/djapps/kin"
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Deployment The demo and these docs live on the shared Dakidarts VPS beside ZephAI and Perfumz. Surface Value App di"
  },
  {
   "title": "Reference",
   "url": "reference.html",
-  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Reference Block categories Category Blocks Opening hero-home, marquee, page-hero Editorial about-intro, stats-strip, process-grid, timeline, faq,"
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Reference Block categories Category Blocks Opening hero-home, marquee, page-hero Editorial about-intro, stats-strip"
  },
  {
   "title": "Reference",
   "url": "reference.html",
-  "text": "Get started Installation Deployment Build Content Studio Commerce Reference Ship Licensing & editions All features Reference Block categories Category Blocks Opening hero-home, marquee, page-hero Editorial about-intro, stats-strip, process-grid, timeline, faq,"
+  "text": "Get started Installation Deployment Build Content Studio Email & Banners Media library Commerce Reference Ship Licensing & editions All features Reference Block categories Category Blocks Opening hero-home, marquee, page-hero Editorial about-intro, stats-strip"
  },
  {
   "title": "Content Studio",
@@ -165,6 +185,31 @@
   "text": "Compose and publish"
  },
  {
+  "title": "Email Studio",
+  "url": "index.html",
+  "text": "Email Studio"
+ },
+ {
+  "title": "Banner Studio",
+  "url": "index.html",
+  "text": "Banner Studio"
+ },
+ {
+  "title": "Media library",
+  "url": "index.html",
+  "text": "Media library"
+ },
+ {
+  "title": "SEO rail",
+  "url": "index.html",
+  "text": "SEO rail"
+ },
+ {
+  "title": "Account area",
+  "url": "index.html",
+  "text": "Account area"
+ },
+ {
   "title": "Block registry",
   "url": "index.html",
   "text": "Block registry"
@@ -173,6 +218,16 @@
   "title": "Draft → publish snapshots",
   "url": "index.html",
   "text": "Draft → publish snapshots"
+ },
+ {
+  "title": "SEO rail",
+  "url": "index.html",
+  "text": "SEO rail"
+ },
+ {
+  "title": "Shared media picker",
+  "url": "index.html",
+  "text": "Shared media picker"
  },
  {
   "title": "Checkout",
@@ -198,6 +253,11 @@
   "title": "Email Studio",
   "url": "index.html",
   "text": "Email Studio"
+ },
+ {
+  "title": "Banner Studio",
+  "url": "index.html",
+  "text": "Banner Studio"
  },
  {
   "title": "Support desk",
@@ -283,6 +343,111 @@
   "title": "Publishing",
   "url": "index.html",
   "text": "Publishing"
+ },
+ {
+  "title": "API",
+  "url": "index.html",
+  "text": "API"
+ },
+ {
+  "title": "Blocks",
+  "url": "index.html",
+  "text": "Blocks"
+ },
+ {
+  "title": "Media picker",
+  "url": "index.html",
+  "text": "Media picker"
+ },
+ {
+  "title": "Merge tags and preview",
+  "url": "index.html",
+  "text": "Merge tags and preview"
+ },
+ {
+  "title": "Source mode",
+  "url": "index.html",
+  "text": "Source mode"
+ },
+ {
+  "title": "Every system email is editable",
+  "url": "index.html",
+  "text": "Every system email is editable"
+ },
+ {
+  "title": "Template library",
+  "url": "index.html",
+  "text": "Template library"
+ },
+ {
+  "title": "List previews",
+  "url": "index.html",
+  "text": "List previews"
+ },
+ {
+  "title": "Campaigns",
+  "url": "index.html",
+  "text": "Campaigns"
+ },
+ {
+  "title": "Design blocks",
+  "url": "index.html",
+  "text": "Design blocks"
+ },
+ {
+  "title": "Settings drawer",
+  "url": "index.html",
+  "text": "Settings drawer"
+ },
+ {
+  "title": "Popups",
+  "url": "index.html",
+  "text": "Popups"
+ },
+ {
+  "title": "Telemetry",
+  "url": "index.html",
+  "text": "Telemetry"
+ },
+ {
+  "title": "Starter templates",
+  "url": "index.html",
+  "text": "Starter templates"
+ },
+ {
+  "title": "Uploading",
+  "url": "index.html",
+  "text": "Uploading"
+ },
+ {
+  "title": "Duplicates and variants",
+  "url": "index.html",
+  "text": "Duplicates and variants"
+ },
+ {
+  "title": "Detail drawer",
+  "url": "index.html",
+  "text": "Detail drawer"
+ },
+ {
+  "title": "Trash and restore",
+  "url": "index.html",
+  "text": "Trash and restore"
+ },
+ {
+  "title": "Storage backends",
+  "url": "index.html",
+  "text": "Storage backends"
+ },
+ {
+  "title": "S3 and CloudFront",
+  "url": "index.html",
+  "text": "S3 and CloudFront"
+ },
+ {
+  "title": "Syncing local media to the CDN",
+  "url": "index.html",
+  "text": "Syncing local media to the CDN"
  },
  {
   "title": "API",

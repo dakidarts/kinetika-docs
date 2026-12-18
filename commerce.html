@@ -17,19 +17,20 @@
   <link rel="stylesheet" href="assets/docs.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="docs-topbar">
     <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA <span style="font-family:var(--font-body);font-weight:400;font-size:.62rem;letter-spacing:.2em;color:var(--faint)">DOCS</span></a>
     <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Manual</a><a href="content-studio.html">Studio</a><a href="commerce.html" aria-current="page">Commerce</a><a href="licensing.html">Licensing</a><a href="deployment.html">Deployment</a><a href="reference.html">Reference</a></nav>
     <div class="docs-top-actions">
-      <span class="docs-version">v1.0.0</span>
+      <span class="docs-version">v1.1.0</span>
       <button class="docs-search-btn" type="button" data-search-open aria-label="Search documentation"><span aria-hidden="true">⌕</span> Search <span class="kbd">⌘K</span></button>
       <a class="btn btn--solid btn--small" href="https://dakidarts.com/shop/kinetika" target="_blank" rel="noopener">Buy</a>
       <button class="docs-menu-btn" type="button" data-menu-toggle aria-label="Menu" aria-expanded="false">☰</button>
     </div>
   </header>
-  
+  <main id="main">
 <div class="shell manual">
-  <nav class="manual-nav" aria-label="Manual"><div class="group">Get started</div><a href="installation.html">Installation</a><a href="deployment.html">Deployment</a><div class="group">Build</div><a href="content-studio.html">Content Studio</a><a href="commerce.html" class="is-active">Commerce</a><a href="reference.html">Reference</a><div class="group">Ship</div><a href="licensing.html">Licensing & editions</a><a href="features.html">All features</a></nav>
+  <nav class="manual-nav" aria-label="Manual"><div class="group">Get started</div><a href="installation.html">Installation</a><a href="deployment.html">Deployment</a><div class="group">Build</div><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email & Banners</a><a href="media-library.html">Media library</a><a href="commerce.html" class="is-active">Commerce</a><a href="reference.html">Reference</a><div class="group">Ship</div><a href="licensing.html">Licensing & editions</a><a href="features.html">All features</a></nav>
   <div class="prose">
     <h2>Commerce</h2>
     <p>KINETIKA sells digital files: source kits, templates and type. The flow is cart → checkout → provider → signed webhook → download entitlement → receipt email.</p>
@@ -47,10 +48,18 @@
     <p>Each order item gets a UUID-tokenised entitlement with a limit, optional expiry and a log of every download. Refunds deactivate entitlements.</p>
     <h3>Coupons, reviews, wishlists</h3>
     <p>Percent/fixed/free coupons with windows and limits; moderated reviews that recalculate the product rating; per-user wishlists.</p>
+    <h3 id="customer-account-area">Customer account area</h3>
+    <p>The signed-in pages at <code>/account/</code> share one redesigned shell:</p>
+    <ul>
+      <li><strong>Identity hero</strong> – avatar, name, email and company, with live counts for orders, downloads and wishlist.</li>
+      <li><strong>Grouped left navigation</strong> – Account (profile, security, addresses), Purchases (orders, downloads, billing, wishlist) and Studio (support, Space console for staff, sign out), plus a member-since card.</li>
+      <li><strong>Profile photo editor</strong> – upload or remove an avatar (JPG, PNG, WebP or GIF under 5 MB; square images look best).</li>
+      <li>Orders, downloads, addresses, billing, wishlist, support and account deletion all live inside the same shell.</li>
+    </ul>
     <div class="callout"><strong>Development:</strong> with <code>DEBUG=true</code> the checkout offers a clearly labelled sandbox provider that marks the order paid without an external call.</div>
   </div>
 </div>
-
+</main>
   <footer class="docs-footer">
     <div class="shell">
       <div class="docs-footer__grid">
@@ -59,7 +68,7 @@
           <p style="color:var(--muted);font-size:.8rem;max-width:34ch;margin-top:.7rem">The manual for the KINETIKA studio platform: content, commerce, services, email and the Space console.</p>
           <p class="mono-label" style="margin-top:1rem">Independent design practice / Lagos + remote</p>
         </div>
-        <div><h3>Product</h3><a href="index.html">Overview</a><a href="features.html">Features</a><a href="reference.html">Reference</a><a href="licensing.html">Editions</a></div><div><h3>Manual</h3><a href="installation.html">Installation</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce</a><a href="deployment.html">Deployment</a></div><div><h3>Dakidarts</h3><a href="https://dakidarts.com">dakidarts.com</a><a href="https://demo-kinetika.dakidarts.com">Live demo</a><a href="https://www.codester.com/">Codester</a></div>
+        <div><h3>Product</h3><a href="index.html">Overview</a><a href="features.html">Features</a><a href="reference.html">Reference</a><a href="licensing.html">Editions</a></div><div><h3>Manual</h3><a href="installation.html">Installation</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email & Banners</a><a href="media-library.html">Media library</a><a href="commerce.html">Commerce</a><a href="deployment.html">Deployment</a></div><div><h3>Dakidarts</h3><a href="https://dakidarts.com">dakidarts.com</a><a href="https://demo-kinetika.dakidarts.com">Live demo</a><a href="https://www.codester.com/">Codester</a></div>
       </div>
       <div class="docs-footer__bottom">
         <span>© <span data-year>2026</span> KINETIKA. All rights reserved.</span>

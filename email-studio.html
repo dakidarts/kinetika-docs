@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email & Banner Studio · KINETIKA Docs</title>
+  <meta name="description" content="The KINETIKA Email Studio and Banner Studio: block editors, media picker, merge tags, system email overrides, popups and template libraries.">
+  <meta name="theme-color" content="#08080A">
+  <meta property="og:title" content="Email & Banner Studio · KINETIKA Docs">
+  <meta property="og:description" content="The KINETIKA Email Studio and Banner Studio: block editors, media picker, merge tags, system email overrides, popups and template libraries.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/shots/public-home.jpg">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="docs-topbar">
+    <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA <span style="font-family:var(--font-body);font-weight:400;font-size:.62rem;letter-spacing:.2em;color:var(--faint)">DOCS</span></a>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Manual</a><a href="content-studio.html">Studio</a><a href="commerce.html">Commerce</a><a href="licensing.html">Licensing</a><a href="deployment.html">Deployment</a><a href="reference.html">Reference</a></nav>
+    <div class="docs-top-actions">
+      <span class="docs-version">v1.1.0</span>
+      <button class="docs-search-btn" type="button" data-search-open aria-label="Search documentation"><span aria-hidden="true">⌕</span> Search <span class="kbd">⌘K</span></button>
+      <a class="btn btn--solid btn--small" href="https://dakidarts.com/shop/kinetika" target="_blank" rel="noopener">Buy</a>
+      <button class="docs-menu-btn" type="button" data-menu-toggle aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <main id="main">
+<div class="shell manual">
+  <nav class="manual-nav" aria-label="Manual"><div class="group">Get started</div><a href="installation.html">Installation</a><a href="deployment.html">Deployment</a><div class="group">Build</div><a href="content-studio.html">Content Studio</a><a href="email-studio.html" class="is-active">Email & Banners</a><a href="media-library.html">Media library</a><a href="commerce.html">Commerce</a><a href="reference.html">Reference</a><div class="group">Ship</div><a href="licensing.html">Licensing & editions</a><a href="features.html">All features</a></nav>
+  <div class="prose">
+    <h2 id="email-studio">Email Studio</h2>
+    <p>Space → Email templates (or Campaigns) opens the same block-based editor used by the Content Studio. The left rail lists the blocks, the canvas is a live server-rendered preview and the right rail is the inspector for the selected block.</p>
+    <figure class="shot shot--full" style="margin:1rem 0"><img src="assets/shots/space-email-studio.jpg" alt="Email Studio with blocks, live preview and inspector" loading="lazy"><figcaption>Email Studio · blocks, live preview, inspector</figcaption><button type="button" data-lightbox="assets/shots/space-email-studio.jpg" data-caption="Email Studio" aria-label="Open screenshot"></button></figure>
+    <h3>Blocks</h3>
+    <ul>
+      <li><strong>Heading</strong> – display, large or small, with alignment.</li>
+      <li><strong>Paragraph</strong> – rich text with links and emphasis.</li>
+      <li><strong>Image</strong> – picked from the media library, with alt text, caption, link and width.</li>
+      <li><strong>Button</strong> – label, link, alignment and solid / outline style.</li>
+      <li><strong>Divider, spacer, quote, list</strong> and a <strong>footer note</strong> with an unsubscribe link.</li>
+    </ul>
+    <p>Blocks can be reordered by drag and drop or with the arrow controls, duplicated and deleted. Undo and redo cover the whole document.</p>
+    <h3>Media picker</h3>
+    <p>Every image field has a <em>Select from library</em> button. The picker is the same paginated media API as the Content Studio: search, filter, upload and select. The saved value is a MediaAsset UUID; the renderer resolves it to an absolute URL (CloudFront when configured) at send time, so emails keep working after a domain or CDN change.</p>
+    <h3>Merge tags and preview</h3>
+    <p>Merge tags such as <code>{ subscriber.email }</code>, <code>{ unsubscribe_url }</code>, <code>{ order.number }</code> or <code>{ brand }</code> insert at the cursor in any rich-text field. The preview renders with sample subscriber and order data at desktop, tablet and phone widths.</p>
+    <h3>Source mode</h3>
+    <p>The Source drawer loads the effective HTML. Tick <em>Use this source as the template</em> to save hand-written HTML instead of the block design; the block design is cleared so the two cannot disagree.</p>
+    <h3>Every system email is editable</h3>
+    <p>Space → Email templates contains one row per system email: order confirmation, product update, staff invitation, contact acknowledgement and reply, ticket acknowledgement and reply, newsletter confirmation and welcome, notifications, the notification digest and the transport test.</p>
+    <ul>
+      <li>Each row has a stable <code>key</code>. When an active row has a body, <code>render_email_template()</code> renders it instead of <code>templates/emails/&lt;key&gt;.html</code>; otherwise the shipped file is used.</li>
+      <li>The subject can be overridden too; <code>email_subject()</code> falls back to the caller's default.</li>
+      <li>Set the row inactive to return to the shipped design without deleting your work.</li>
+      <li>The design uses the site's brand, colours and fonts from SiteSettings and ThemeSettings, so a rebrand flows into every message.</li>
+      <li><code>seed_email_templates</code> (also run by <code>seed_site</code>) creates or refreshes the rows. It never overwrites your edited bodies.</li>
+    </ul>
+    <h3>Template library</h3>
+    <p>The starter designs include a welcome letter, a product launch, an order follow-up and a win-back. They demonstrate image blocks, buttons and footers, and can be edited freely.</p>
+    <h3>List previews</h3>
+    <p>The Email templates list is a gallery: every card renders the real message in an iframe (the shipped file fallback for uncustomised system emails), with its category, status and quick actions. Banners use the same gallery layout.</p>
+    <h3>Campaigns</h3>
+    <p>Campaign Studio uses the same blocks and adds sender identity, tracking switches, a test send and queueing. The delivery worker drains the queue, so the browser never blocks on an SMTP call.</p>
+
+    <h2 id="banner-studio">Banner Studio</h2>
+    <p>Space → Banners opens the Banner Studio. It edits three surfaces with one design model: announcement <strong>bars</strong>, <strong>popups</strong> and <strong>slide-ins</strong>.</p>
+    <h3>Design blocks</h3>
+    <ul>
+      <li><strong>Heading, paragraph, quote</strong> – the message.</li>
+      <li><strong>Image</strong> – from the media library, with alt text, caption and cover / contain fit.</li>
+      <li><strong>Video</strong> – a library video with an optional poster, caption, muted and loop switches.</li>
+      <li><strong>Button</strong> – label, link, alignment and solid / outline style.</li>
+      <li><strong>Divider, spacer</strong> and a <strong>fine print</strong> block.</li>
+    </ul>
+    <h3>Settings drawer</h3>
+    <p>Name, surface (bar / popup / slide-in), placement, tone, fallback headline and subtitle, CTA label and URL, image, video, priority, start and end dates, target paths, popup delay, frequency and position, dismissible and active.</p>
+    <h3>Popups</h3>
+    <p>A popup waits for its delay, shows once per session, once per day or every visit (your choice), and remembers dismissals in local storage. The overlay closes on the backdrop, the close button or Escape. Position is centre, bottom-right or bottom-left. Bar and popup markup share one partial, so a design previews exactly as it ships.</p>
+    <h3>Telemetry</h3>
+    <p>Impressions are deduplicated per session with a cache key, clicks redirect through the tracked URL, and the list shows impressions, clicks and CTR per banner. Impression and click events are stored as rows for deeper analysis.</p>
+    <h3>Starter templates</h3>
+    <p><code>seed_banners</code> adds a launch bar, a studio-letter popup, a video-drop popup and a sale slide-in, all inactive. Open one, change the copy, activate it.</p>
+  </div>
+</div>
+</main>
+  <footer class="docs-footer">
+    <div class="shell">
+      <div class="docs-footer__grid">
+        <div>
+          <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA</a>
+          <p style="color:var(--muted);font-size:.8rem;max-width:34ch;margin-top:.7rem">The manual for the KINETIKA studio platform: content, commerce, services, email and the Space console.</p>
+          <p class="mono-label" style="margin-top:1rem">Independent design practice / Lagos + remote</p>
+        </div>
+        <div><h3>Product</h3><a href="index.html">Overview</a><a href="features.html">Features</a><a href="reference.html">Reference</a><a href="licensing.html">Editions</a></div><div><h3>Manual</h3><a href="installation.html">Installation</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email & Banners</a><a href="media-library.html">Media library</a><a href="commerce.html">Commerce</a><a href="deployment.html">Deployment</a></div><div><h3>Dakidarts</h3><a href="https://dakidarts.com">dakidarts.com</a><a href="https://demo-kinetika.dakidarts.com">Live demo</a><a href="https://www.codester.com/">Codester</a></div>
+      </div>
+      <div class="docs-footer__bottom">
+        <span>© <span data-year>2026</span> KINETIKA. All rights reserved.</span>
+        <span>Built with Django. Documentation generated from the source tree.</span>
+      </div>
+    </div>
+  </footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close">✕ Close</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous">←</button>
+    <img src="" alt="">
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next">→</button>
+    <div class="lightbox__caption" data-lightbox-caption></div>
+  </div>
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-panel">
+      <div class="search-panel__head">
+        <span aria-hidden="true">⌕</span>
+        <input id="docs-search-input" type="search" placeholder="Search blocks, payments, licensing…" autocomplete="off" aria-label="Search documentation">
+        <button class="btn btn--small" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results"></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

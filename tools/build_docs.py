@@ -28,7 +28,7 @@ NAV = [
 
 FOOTER = {
     "Product": [("index.html", "Overview"), ("features.html", "Features"), ("reference.html", "Reference"), ("licensing.html", "Editions")],
-    "Manual": [("installation.html", "Installation"), ("content-studio.html", "Content Studio"), ("commerce.html", "Commerce"), ("deployment.html", "Deployment")],
+    "Manual": [("installation.html", "Installation"), ("content-studio.html", "Content Studio"), ("email-studio.html", "Email & Banners"), ("media-library.html", "Media library"), ("commerce.html", "Commerce"), ("deployment.html", "Deployment")],
     "Dakidarts": [("https://dakidarts.com", "dakidarts.com"), ("https://demo-kinetika.dakidarts.com", "Live demo"), ("https://www.codester.com/", "Codester")],
 }
 
@@ -60,17 +60,18 @@ def layout(slug, title, description, content, active=""):
   <link rel="stylesheet" href="assets/docs.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="docs-topbar">
     <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA <span style="font-family:var(--font-body);font-weight:400;font-size:.62rem;letter-spacing:.2em;color:var(--faint)">DOCS</span></a>
     <nav class="docs-nav" id="docs-nav" aria-label="Documentation">{nav}</nav>
     <div class="docs-top-actions">
-      <span class="docs-version">v1.0.0</span>
+      <span class="docs-version">v1.1.0</span>
       <button class="docs-search-btn" type="button" data-search-open aria-label="Search documentation"><span aria-hidden="true">⌕</span> Search <span class="kbd">⌘K</span></button>
       <a class="btn btn--solid btn--small" href="https://dakidarts.com/shop/kinetika" target="_blank" rel="noopener">Buy</a>
       <button class="docs-menu-btn" type="button" data-menu-toggle aria-label="Menu" aria-expanded="false">☰</button>
     </div>
   </header>
-  {content}
+  <main id="main">{content}</main>
   <footer class="docs-footer">
     <div class="shell">
       <div class="docs-footer__grid">
@@ -147,7 +148,7 @@ def manual_nav(active, groups):
 
 MANUAL_GROUPS = [
     ("Get started", [("installation.html", "Installation"), ("deployment.html", "Deployment")]),
-    ("Build", [("content-studio.html", "Content Studio"), ("commerce.html", "Commerce"), ("reference.html", "Reference")]),
+    ("Build", [("content-studio.html", "Content Studio"), ("email-studio.html", "Email & Banners"), ("media-library.html", "Media library"), ("commerce.html", "Commerce"), ("reference.html", "Reference")]),
     ("Ship", [("licensing.html", "Licensing & editions"), ("features.html", "All features")]),
 ]
 
@@ -155,7 +156,7 @@ MANUAL_GROUPS = [
 HOME = f"""
 <section class="docs-hero">
   <div class="shell">
-    <span class="mono-label">KINETIKA · Documentation · v1.0.0</span>
+    <span class="mono-label">KINETIKA · Documentation · v1.1.0</span>
     <div class="docs-hero__grid">
       <div>
         <h1>THE MANUAL<br>FOR <em>MOTION</em>.</h1>
@@ -237,6 +238,14 @@ HOME = f"""
       {shot("space-analytics", "Analytics")}
       {shot("space-orders", "Orders")}
     </div>''')}
+{section("05", "Recently upgraded", "NEW IN <em>1.1</em>.", "The surfaces that changed most in the latest cut, each with the manual page that covers it.", '''
+    <div class="grid grid--3">
+      <a class="tile tile--link" href="email-studio.html#email-studio"><span class="chip">New</span><h3>Email Studio</h3><p>A block-based WYSIWYG editor for templates and campaigns, with a media picker, merge tags, live preview and a source override.</p><span class="num">Every system email is editable →</span></a>
+      <a class="tile tile--link" href="email-studio.html#banner-studio"><span class="chip">New</span><h3>Banner Studio</h3><p>Banners, popups and slide-ins with image and video blocks, popup timing, live preview and starter templates.</p><span class="num">Open the Banner Studio manual →</span></a>
+      <a class="tile tile--link" href="media-library.html"><span class="chip">New</span><h3>Media library</h3><p>A right-side detail drawer with telemetry, trash and restore, S3 + CloudFront sync and a CDN-only mode.</p><span class="num">Read the media manual →</span></a>
+      <a class="tile tile--link" href="content-studio.html#seo-panel"><span class="chip">New</span><h3>SEO rail</h3><p>Search and social previews, an OG image wired to the page meta and a live checklist inside the Content Studio.</p><span class="num">See the Studio SEO panel →</span></a>
+      <a class="tile tile--link" href="commerce.html#customer-account-area"><span class="chip">New</span><h3>Account area</h3><p>An identity hero, grouped navigation and a profile photo editor across the customer account pages.</p><span class="num">Visit the account section →</span></a>
+    </div>''', surface=True)}
 """
 
 FEATURES = f"""
@@ -245,6 +254,8 @@ FEATURES = f"""
     <div class="grid grid--2">
       <div class="tile"><h3>Block registry</h3><p>40+ section types defined once in Python and rendered from templates. The inspector is generated from the same schema.</p></div>
       <div class="tile"><h3>Draft → publish snapshots</h3><p>Editing never leaks to the public site. Publishing copies the document, writes a revision and updates the live page.</p></div>
+      <div class="tile"><h3>SEO rail</h3><p>Search and social previews, title and description length checks, an OG image and a live score in the left rail. <a href="content-studio.html#seo-panel">Read the SEO section</a>.</p></div>
+      <div class="tile"><h3>Shared media picker</h3><p>The same paginated library API powers the Studio, Email Studio and Banner Studio image fields: search, upload and select.</p></div>
     </div>
     <div class="shots" style="margin-top:1rem">
       {shot("space-studio", "Content Studio", "full")}
@@ -261,7 +272,8 @@ FEATURES = f"""
 {section("03", "Business", "THE STUDIO <em>BEHIND</em> THE SITE.", "Services, email and support in the same console.", f'''
     <div class="grid grid--2">
       <div class="tile"><i aria-hidden="true">◫</i><h3>Services workspace</h3><p>Inquiries, engagements, milestones, deliverables, proposals, invoices, contracts and hiring pipelines.</p></div>
-      <div class="tile"><i aria-hidden="true">↗</i><h3>Email Studio</h3><p>WYSIWYG editing, merge tags, device previews, campaign queueing and open/click tracking.</p></div>
+      <div class="tile"><i aria-hidden="true">↗</i><h3>Email Studio</h3><p>A block-based WYSIWYG editor for templates and campaigns: media picker, merge tags, live preview, source override, device widths and open/click tracking. Every transactional and notification email can be overridden from Space. <a href="email-studio.html">Read the email manual</a>.</p></div>
+      <div class="tile"><i aria-hidden="true">▤</i><h3>Banner Studio</h3><p>Announcement bars, popups and slide-ins with image and video blocks, popup delay / frequency / position, live preview and starter templates. <a href="email-studio.html#banner-studio">Read the Banner Studio section</a>.</p></div>
       <div class="tile"><i aria-hidden="true">◎</i><h3>Support desk</h3><p>Contact inbox, numbered tickets, threaded messages, internal notes and canned responses.</p></div>
       <div class="tile"><i aria-hidden="true">◨</i><h3>Analytics</h3><p>Hashed-IP sessions, page views, events, search terms and retention pruning.</p></div>
     </div>
@@ -272,7 +284,7 @@ FEATURES = f"""
       <div class="tile"><h3>Encrypted credentials</h3><p>Dashboard-entered secrets are encrypted with a key derived from SECRET_KEY.</p></div>
       <div class="tile"><h3>Dark + light</h3><p>Both themes are token-driven for the public site and Space.</p></div>
       <div class="tile"><h3>Six languages</h3><p>en / fr / es / de / pt / ar with RTL support and manual translations.</p></div>
-      <div class="tile"><h3>Media + CDN</h3><p>Local in development, S3 + CloudFront in production, private files kept private.</p></div>
+      <div class="tile"><h3>Media + CDN</h3><p>Local in development, S3 + CloudFront in production. Detail drawer, trash and restore, <code>media_sync_cdn</code> and a CDN-only mode. <a href="media-library.html">Read the media manual</a>.</p></div>
       <div class="tile"><h3>Tested</h3><p>441 automated tests (426 unit/integration + 15 browser E2E) across CMS, commerce, webhooks, licensing, permissions and public pages.</p></div>
     </div>''')}
 """
@@ -329,15 +341,129 @@ CONTENT_STUDIO = f"""
       <li>Autosave with optimistic versions; a conflict banner appears if another tab saved first.</li>
       <li>Undo/redo, publish, discard draft, duplicate page and revision restore.</li>
       <li>Per-field translations with a language selector.</li>
-      <li>Media picker with search, pagination and upload.</li>
+      <li>Media picker with search, pagination and upload, backed by the shared media library API.</li>
       <li>Keyboard: ⌘/Ctrl+S save, ⌘/Ctrl+Z undo, ⌘/Ctrl+Shift+Z redo, Esc close.</li>
     </ul>
     <h3>Template parts</h3>
     <p>Header, footer and announcement bars are CMS pages with <code>kind="part"</code>. Edit them in the same Studio; the public layout renders them and caches the HTML until a block changes.</p>
+    <h3 id="seo-panel">SEO panel</h3>
+    <p>The left rail has a third tab beside Sections and Library: <strong>SEO</strong>. It edits the same fields as the page settings drawer, with a preview and a checklist that updates as you type.</p>
+    <ul>
+      <li><strong>SEO title</strong> – the search and social headline. 30–60 characters is the target.</li>
+      <li><strong>Meta description</strong> – the snippet under the title. 70–160 characters is the target.</li>
+      <li><strong>Social image</strong> – chosen from the media library and saved as the page's OG image.</li>
+      <li><strong>Hide from search engines</strong> – the <code>noindex</code> switch.</li>
+      <li>A <strong>search result preview</strong> (URL, title, description) and an <strong>Open Graph card</strong> show how the page will look when shared.</li>
+      <li>The <strong>checklist</strong> scores title length, description length, social image, indexability and content, as a 0–100 badge on the tab.</li>
+    </ul>
+    <p>SEO title and description are translatable per language. On the public site the page's <code>og_image</code> feeds <code>og:image</code> and <code>twitter:image</code>, so the social card is the image you picked in the Studio.</p>
     <h3>Publishing</h3>
     <p>Publishing snapshots the document, creates a revision and marks the page live. The public URL keeps serving the previous snapshot while you keep editing the draft.</p>
     <h3>API</h3>
     <p>The editor talks to <code>/space/api/cms/</code>: document, draft save, publish, discard, revisions, restore, lock, duplicate, media and presets. Full shapes are in the internal <code>docs/api.md</code>.</p>
+  </div>
+</div>
+"""
+
+EMAIL_STUDIO = f"""
+<div class="shell manual">
+  {manual_nav("email-studio.html", MANUAL_GROUPS)}
+  <div class="prose">
+    <h2 id="email-studio">Email Studio</h2>
+    <p>Space → Email templates (or Campaigns) opens the same block-based editor used by the Content Studio. The left rail lists the blocks, the canvas is a live server-rendered preview and the right rail is the inspector for the selected block.</p>
+    <figure class="shot shot--full" style="margin:1rem 0"><img src="{SHOTS}/space-email-studio.jpg" alt="Email Studio with blocks, live preview and inspector" loading="lazy"><figcaption>Email Studio · blocks, live preview, inspector</figcaption><button type="button" data-lightbox="{SHOTS}/space-email-studio.jpg" data-caption="Email Studio" aria-label="Open screenshot"></button></figure>
+    <h3>Blocks</h3>
+    <ul>
+      <li><strong>Heading</strong> – display, large or small, with alignment.</li>
+      <li><strong>Paragraph</strong> – rich text with links and emphasis.</li>
+      <li><strong>Image</strong> – picked from the media library, with alt text, caption, link and width.</li>
+      <li><strong>Button</strong> – label, link, alignment and solid / outline style.</li>
+      <li><strong>Divider, spacer, quote, list</strong> and a <strong>footer note</strong> with an unsubscribe link.</li>
+    </ul>
+    <p>Blocks can be reordered by drag and drop or with the arrow controls, duplicated and deleted. Undo and redo cover the whole document.</p>
+    <h3>Media picker</h3>
+    <p>Every image field has a <em>Select from library</em> button. The picker is the same paginated media API as the Content Studio: search, filter, upload and select. The saved value is a MediaAsset UUID; the renderer resolves it to an absolute URL (CloudFront when configured) at send time, so emails keep working after a domain or CDN change.</p>
+    <h3>Merge tags and preview</h3>
+    <p>Merge tags such as <code>{{ subscriber.email }}</code>, <code>{{ unsubscribe_url }}</code>, <code>{{ order.number }}</code> or <code>{{ brand }}</code> insert at the cursor in any rich-text field. The preview renders with sample subscriber and order data at desktop, tablet and phone widths.</p>
+    <h3>Source mode</h3>
+    <p>The Source drawer loads the effective HTML. Tick <em>Use this source as the template</em> to save hand-written HTML instead of the block design; the block design is cleared so the two cannot disagree.</p>
+    <h3>Every system email is editable</h3>
+    <p>Space → Email templates contains one row per system email: order confirmation, product update, staff invitation, contact acknowledgement and reply, ticket acknowledgement and reply, newsletter confirmation and welcome, notifications, the notification digest and the transport test.</p>
+    <ul>
+      <li>Each row has a stable <code>key</code>. When an active row has a body, <code>render_email_template()</code> renders it instead of <code>templates/emails/&lt;key&gt;.html</code>; otherwise the shipped file is used.</li>
+      <li>The subject can be overridden too; <code>email_subject()</code> falls back to the caller's default.</li>
+      <li>Set the row inactive to return to the shipped design without deleting your work.</li>
+      <li>The design uses the site's brand, colours and fonts from SiteSettings and ThemeSettings, so a rebrand flows into every message.</li>
+      <li><code>seed_email_templates</code> (also run by <code>seed_site</code>) creates or refreshes the rows. It never overwrites your edited bodies.</li>
+    </ul>
+    <h3>Template library</h3>
+    <p>The starter designs include a welcome letter, a product launch, an order follow-up and a win-back. They demonstrate image blocks, buttons and footers, and can be edited freely.</p>
+    <h3>List previews</h3>
+    <p>The Email templates list is a gallery: every card renders the real message in an iframe (the shipped file fallback for uncustomised system emails), with its category, status and quick actions. Banners use the same gallery layout.</p>
+    <h3>Campaigns</h3>
+    <p>Campaign Studio uses the same blocks and adds sender identity, tracking switches, a test send and queueing. The delivery worker drains the queue, so the browser never blocks on an SMTP call.</p>
+
+    <h2 id="banner-studio">Banner Studio</h2>
+    <p>Space → Banners opens the Banner Studio. It edits three surfaces with one design model: announcement <strong>bars</strong>, <strong>popups</strong> and <strong>slide-ins</strong>.</p>
+    <h3>Design blocks</h3>
+    <ul>
+      <li><strong>Heading, paragraph, quote</strong> – the message.</li>
+      <li><strong>Image</strong> – from the media library, with alt text, caption and cover / contain fit.</li>
+      <li><strong>Video</strong> – a library video with an optional poster, caption, muted and loop switches.</li>
+      <li><strong>Button</strong> – label, link, alignment and solid / outline style.</li>
+      <li><strong>Divider, spacer</strong> and a <strong>fine print</strong> block.</li>
+    </ul>
+    <h3>Settings drawer</h3>
+    <p>Name, surface (bar / popup / slide-in), placement, tone, fallback headline and subtitle, CTA label and URL, image, video, priority, start and end dates, target paths, popup delay, frequency and position, dismissible and active.</p>
+    <h3>Popups</h3>
+    <p>A popup waits for its delay, shows once per session, once per day or every visit (your choice), and remembers dismissals in local storage. The overlay closes on the backdrop, the close button or Escape. Position is centre, bottom-right or bottom-left. Bar and popup markup share one partial, so a design previews exactly as it ships.</p>
+    <h3>Telemetry</h3>
+    <p>Impressions are deduplicated per session with a cache key, clicks redirect through the tracked URL, and the list shows impressions, clicks and CTR per banner. Impression and click events are stored as rows for deeper analysis.</p>
+    <h3>Starter templates</h3>
+    <p><code>seed_banners</code> adds a launch bar, a studio-letter popup, a video-drop popup and a sale slide-in, all inactive. Open one, change the copy, activate it.</p>
+  </div>
+</div>
+"""
+
+MEDIA_LIBRARY = f"""
+<div class="shell manual">
+  {manual_nav("media-library.html", MANUAL_GROUPS)}
+  <div class="prose">
+    <h2>Media library</h2>
+    <p>Space → Media is the shared home of every image, video, document, archive and font used by the site, the Content Studio, the Email Studio and the Banner Studio.</p>
+    <figure class="shot shot--wide" style="margin:1rem 0"><img src="{SHOTS}/space-media.jpg" alt="Media library grid with storage statistics" loading="lazy"><figcaption>Media library · grid, filters and storage stats</figcaption><button type="button" data-lightbox="{SHOTS}/space-media.jpg" data-caption="Media library" aria-label="Open screenshot"></button></figure>
+    <h3>Uploading</h3>
+    <p>Use the upload drawer or drop files in. Limits come from <code>MEDIA_MAX_UPLOAD_MB</code> (40 MB by default). SVG, HTML, XML and scripts are refused on public media, oversized images are rejected, and the MIME type is derived from the filename rather than trusted from the browser.</p>
+    <h3>Duplicates and variants</h3>
+    <p>Uploads are SHA-256 hashed first: a file already in the library is reported instead of stored twice. Images get a WebP thumbnail variant; <code>media_regenerate</code> rebuilds missing or forced thumbnails.</p>
+    <h3>Detail drawer</h3>
+    <p>Clicking a card opens the right-side drawer, powered by the media JSON API.</p>
+    <ul>
+      <li><strong>Preview</strong> of the asset or its kind icon, plus quick actions: copy URL, open, download, replace file and regenerate thumbnail.</li>
+      <li><strong>Metadata</strong>: title, alt text, caption, credits, comma-separated tags, folder and focal point X/Y.</li>
+      <li><strong>Telemetry</strong>: filename, MIME type, dimensions, size, storage backend and CDN state, checksum, focal point, variant count, usage count, uploader, created and updated timestamps, public flag.</li>
+      <li><strong>Used in</strong>: the MediaUsage rows that reference the asset.</li>
+      <li><strong>Actions</strong>: save, move to trash, restore and delete permanently.</li>
+    </ul>
+    <h3>Trash and restore</h3>
+    <p>Deleting moves an asset to the trash (<code>deleted_at</code>), keeping its files and references. Trashed assets disappear from pickers and the grid; the Trash filter restores them. Permanent delete is refused while a usage row still points at the asset.</p>
+    <h3>Storage backends</h3>
+    <p><code>public_media</code> is S3 when <code>AWS_STORAGE_BUCKET_NAME</code> is set, otherwise <code>MEDIA_ROOT/public/</code> on local disk. Private uploads (deliverables, resumes, ticket attachments) use a private filesystem storage that refuses to expose a URL; they are served only by authorised views.</p>
+    <h3>S3 and CloudFront</h3>
+    <ul>
+      <li><code>AWS_CLOUDFRONT_DOMAIN</code> becomes the public media domain; without it the S3 bucket URL is used.</li>
+      <li><code>AWS_S3_CACHE_CONTROL</code> sets object cache headers (one week by default).</li>
+      <li><code>MEDIA_CDN_ONLY=true</code> removes the local <code>/media/</code> route entirely. Startup fails if the bucket or CloudFront domain is missing, so a misconfigured deployment cannot silently serve local files.</li>
+      <li><code>AWS_CLOUDFRONT_DISTRIBUTION_ID</code> lets the sync command invalidate the CDN.</li>
+      <li><code>AWS_S3_ENDPOINT_URL</code> supports S3-compatible stores, and <code>AWS_QUERYSTRING_AUTH</code> stays off for public objects.</li>
+    </ul>
+    <h3>Syncing local media to the CDN</h3>
+    <pre><code>.venv/bin/python manage.py media_sync_cdn --dry-run
+.venv/bin/python manage.py media_sync_cdn
+.venv/bin/python manage.py media_sync_cdn --force --invalidate</code></pre>
+    <p>The command collects originals, variants and any stray files under <code>MEDIA_ROOT/public</code>, uploads the missing keys (or everything with <code>--force</code>), and creates one CloudFront invalidation for the uploaded paths when asked. A single failed file is reported and the batch continues. <code>--limit N</code> caps a run.</p>
+    <h3>API</h3>
+    <p>Staff-only JSON endpoints live under <code>/space/api/media/</code>: list, upload, detail, update, delete, restore, purge and regenerate. The Content Studio endpoints under <code>/space/api/cms/media/</code> are kept as re-exports so older editor code keeps working.</p>
   </div>
 </div>
 """
@@ -362,6 +488,14 @@ COMMERCE = f"""
     <p>Each order item gets a UUID-tokenised entitlement with a limit, optional expiry and a log of every download. Refunds deactivate entitlements.</p>
     <h3>Coupons, reviews, wishlists</h3>
     <p>Percent/fixed/free coupons with windows and limits; moderated reviews that recalculate the product rating; per-user wishlists.</p>
+    <h3 id="customer-account-area">Customer account area</h3>
+    <p>The signed-in pages at <code>/account/</code> share one redesigned shell:</p>
+    <ul>
+      <li><strong>Identity hero</strong> – avatar, name, email and company, with live counts for orders, downloads and wishlist.</li>
+      <li><strong>Grouped left navigation</strong> – Account (profile, security, addresses), Purchases (orders, downloads, billing, wishlist) and Studio (support, Space console for staff, sign out), plus a member-since card.</li>
+      <li><strong>Profile photo editor</strong> – upload or remove an avatar (JPG, PNG, WebP or GIF under 5 MB; square images look best).</li>
+      <li>Orders, downloads, addresses, billing, wishlist, support and account deletion all live inside the same shell.</li>
+    </ul>
     <div class="callout"><strong>Development:</strong> with <code>DEBUG=true</code> the checkout offers a clearly labelled sandbox provider that marks the order paid without an external call.</div>
   </div>
 </div>
@@ -476,6 +610,8 @@ PAGES = [
     ("features.html", "Features", "Every system in KINETIKA: the visual CMS, digital shop, services workspace, Email Studio, support desk, analytics and licensing.", FEATURES, "features.html"),
     ("installation.html", "Installation", "Install KINETIKA: requirements, virtual environment, migrations, seed data and the first owner account.", INSTALLATION, "installation.html"),
     ("content-studio.html", "Content Studio", "How the KINETIKA visual CMS works: pages, blocks, drafts, publishing, template parts, translations and the editor API.", CONTENT_STUDIO, "content-studio.html"),
+    ("email-studio.html", "Email & Banner Studio", "The KINETIKA Email Studio and Banner Studio: block editors, media picker, merge tags, system email overrides, popups and template libraries.", EMAIL_STUDIO, "email-studio.html"),
+    ("media-library.html", "Media library", "The KINETIKA media library: uploads, variants, the detail drawer, trash, S3 + CloudFront sync and CDN-only mode.", MEDIA_LIBRARY, "media-library.html"),
     ("commerce.html", "Commerce", "KINETIKA commerce: products, cart, checkout, Stripe, PayPal, Flutterwave v4 webhooks, downloads and reviews.", COMMERCE, "commerce.html"),
     ("licensing.html", "Licensing", "KINETIKA editions: Dakidarts LicenseHub enforcement, Codester marketplace and the read-only demo.", LICENSING, "licensing.html"),
     ("deployment.html", "Deployment", "Deploy KINETIKA on the Dakidarts VPS: gunicorn 8063, nginx, demo and documentation hosts, scheduler and production checklist.", DEPLOYMENT, "deployment.html"),

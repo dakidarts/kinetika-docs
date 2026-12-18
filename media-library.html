@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media library · KINETIKA Docs</title>
+  <meta name="description" content="The KINETIKA media library: uploads, variants, the detail drawer, trash, S3 + CloudFront sync and CDN-only mode.">
+  <meta name="theme-color" content="#08080A">
+  <meta property="og:title" content="Media library · KINETIKA Docs">
+  <meta property="og:description" content="The KINETIKA media library: uploads, variants, the detail drawer, trash, S3 + CloudFront sync and CDN-only mode.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/shots/public-home.jpg">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="docs-topbar">
+    <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA <span style="font-family:var(--font-body);font-weight:400;font-size:.62rem;letter-spacing:.2em;color:var(--faint)">DOCS</span></a>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Manual</a><a href="content-studio.html">Studio</a><a href="commerce.html">Commerce</a><a href="licensing.html">Licensing</a><a href="deployment.html">Deployment</a><a href="reference.html">Reference</a></nav>
+    <div class="docs-top-actions">
+      <span class="docs-version">v1.1.0</span>
+      <button class="docs-search-btn" type="button" data-search-open aria-label="Search documentation"><span aria-hidden="true">⌕</span> Search <span class="kbd">⌘K</span></button>
+      <a class="btn btn--solid btn--small" href="https://dakidarts.com/shop/kinetika" target="_blank" rel="noopener">Buy</a>
+      <button class="docs-menu-btn" type="button" data-menu-toggle aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <main id="main">
+<div class="shell manual">
+  <nav class="manual-nav" aria-label="Manual"><div class="group">Get started</div><a href="installation.html">Installation</a><a href="deployment.html">Deployment</a><div class="group">Build</div><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email & Banners</a><a href="media-library.html" class="is-active">Media library</a><a href="commerce.html">Commerce</a><a href="reference.html">Reference</a><div class="group">Ship</div><a href="licensing.html">Licensing & editions</a><a href="features.html">All features</a></nav>
+  <div class="prose">
+    <h2>Media library</h2>
+    <p>Space → Media is the shared home of every image, video, document, archive and font used by the site, the Content Studio, the Email Studio and the Banner Studio.</p>
+    <figure class="shot shot--wide" style="margin:1rem 0"><img src="assets/shots/space-media.jpg" alt="Media library grid with storage statistics" loading="lazy"><figcaption>Media library · grid, filters and storage stats</figcaption><button type="button" data-lightbox="assets/shots/space-media.jpg" data-caption="Media library" aria-label="Open screenshot"></button></figure>
+    <h3>Uploading</h3>
+    <p>Use the upload drawer or drop files in. Limits come from <code>MEDIA_MAX_UPLOAD_MB</code> (40 MB by default). SVG, HTML, XML and scripts are refused on public media, oversized images are rejected, and the MIME type is derived from the filename rather than trusted from the browser.</p>
+    <h3>Duplicates and variants</h3>
+    <p>Uploads are SHA-256 hashed first: a file already in the library is reported instead of stored twice. Images get a WebP thumbnail variant; <code>media_regenerate</code> rebuilds missing or forced thumbnails.</p>
+    <h3>Detail drawer</h3>
+    <p>Clicking a card opens the right-side drawer, powered by the media JSON API.</p>
+    <ul>
+      <li><strong>Preview</strong> of the asset or its kind icon, plus quick actions: copy URL, open, download, replace file and regenerate thumbnail.</li>
+      <li><strong>Metadata</strong>: title, alt text, caption, credits, comma-separated tags, folder and focal point X/Y.</li>
+      <li><strong>Telemetry</strong>: filename, MIME type, dimensions, size, storage backend and CDN state, checksum, focal point, variant count, usage count, uploader, created and updated timestamps, public flag.</li>
+      <li><strong>Used in</strong>: the MediaUsage rows that reference the asset.</li>
+      <li><strong>Actions</strong>: save, move to trash, restore and delete permanently.</li>
+    </ul>
+    <h3>Trash and restore</h3>
+    <p>Deleting moves an asset to the trash (<code>deleted_at</code>), keeping its files and references. Trashed assets disappear from pickers and the grid; the Trash filter restores them. Permanent delete is refused while a usage row still points at the asset.</p>
+    <h3>Storage backends</h3>
+    <p><code>public_media</code> is S3 when <code>AWS_STORAGE_BUCKET_NAME</code> is set, otherwise <code>MEDIA_ROOT/public/</code> on local disk. Private uploads (deliverables, resumes, ticket attachments) use a private filesystem storage that refuses to expose a URL; they are served only by authorised views.</p>
+    <h3>S3 and CloudFront</h3>
+    <ul>
+      <li><code>AWS_CLOUDFRONT_DOMAIN</code> becomes the public media domain; without it the S3 bucket URL is used.</li>
+      <li><code>AWS_S3_CACHE_CONTROL</code> sets object cache headers (one week by default).</li>
+      <li><code>MEDIA_CDN_ONLY=true</code> removes the local <code>/media/</code> route entirely. Startup fails if the bucket or CloudFront domain is missing, so a misconfigured deployment cannot silently serve local files.</li>
+      <li><code>AWS_CLOUDFRONT_DISTRIBUTION_ID</code> lets the sync command invalidate the CDN.</li>
+      <li><code>AWS_S3_ENDPOINT_URL</code> supports S3-compatible stores, and <code>AWS_QUERYSTRING_AUTH</code> stays off for public objects.</li>
+    </ul>
+    <h3>Syncing local media to the CDN</h3>
+    <pre><code>.venv/bin/python manage.py media_sync_cdn --dry-run
+.venv/bin/python manage.py media_sync_cdn
+.venv/bin/python manage.py media_sync_cdn --force --invalidate</code></pre>
+    <p>The command collects originals, variants and any stray files under <code>MEDIA_ROOT/public</code>, uploads the missing keys (or everything with <code>--force</code>), and creates one CloudFront invalidation for the uploaded paths when asked. A single failed file is reported and the batch continues. <code>--limit N</code> caps a run.</p>
+    <h3>API</h3>
+    <p>Staff-only JSON endpoints live under <code>/space/api/media/</code>: list, upload, detail, update, delete, restore, purge and regenerate. The Content Studio endpoints under <code>/space/api/cms/media/</code> are kept as re-exports so older editor code keeps working.</p>
+  </div>
+</div>
+</main>
+  <footer class="docs-footer">
+    <div class="shell">
+      <div class="docs-footer__grid">
+        <div>
+          <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA</a>
+          <p style="color:var(--muted);font-size:.8rem;max-width:34ch;margin-top:.7rem">The manual for the KINETIKA studio platform: content, commerce, services, email and the Space console.</p>
+          <p class="mono-label" style="margin-top:1rem">Independent design practice / Lagos + remote</p>
+        </div>
+        <div><h3>Product</h3><a href="index.html">Overview</a><a href="features.html">Features</a><a href="reference.html">Reference</a><a href="licensing.html">Editions</a></div><div><h3>Manual</h3><a href="installation.html">Installation</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email & Banners</a><a href="media-library.html">Media library</a><a href="commerce.html">Commerce</a><a href="deployment.html">Deployment</a></div><div><h3>Dakidarts</h3><a href="https://dakidarts.com">dakidarts.com</a><a href="https://demo-kinetika.dakidarts.com">Live demo</a><a href="https://www.codester.com/">Codester</a></div>
+      </div>
+      <div class="docs-footer__bottom">
+        <span>© <span data-year>2026</span> KINETIKA. All rights reserved.</span>
+        <span>Built with Django. Documentation generated from the source tree.</span>
+      </div>
+    </div>
+  </footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close">✕ Close</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous">←</button>
+    <img src="" alt="">
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next">→</button>
+    <div class="lightbox__caption" data-lightbox-caption></div>
+  </div>
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-panel">
+      <div class="search-panel__head">
+        <span aria-hidden="true">⌕</span>
+        <input id="docs-search-input" type="search" placeholder="Search blocks, payments, licensing…" autocomplete="off" aria-label="Search documentation">
+        <button class="btn btn--small" type="button" data-search-close>ESC</button>
+      </div>
+      <div class="search-results" id="docs-search-results"></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>
