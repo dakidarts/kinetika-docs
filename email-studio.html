@@ -22,7 +22,7 @@
     <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA <span style="font-family:var(--font-body);font-weight:400;font-size:.62rem;letter-spacing:.2em;color:var(--faint)">DOCS</span></a>
     <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Manual</a><a href="content-studio.html">Studio</a><a href="commerce.html">Commerce</a><a href="licensing.html">Licensing</a><a href="deployment.html">Deployment</a><a href="reference.html">Reference</a></nav>
     <div class="docs-top-actions">
-      <span class="docs-version">v1.1.0</span>
+      <span class="docs-version">v1.3.0</span>
       <button class="docs-search-btn" type="button" data-search-open aria-label="Search documentation"><span aria-hidden="true">⌕</span> Search <span class="kbd">⌘K</span></button>
       <a class="btn btn--solid btn--small" href="https://dakidarts.com/shop/kinetika" target="_blank" rel="noopener">Buy</a>
       <button class="docs-menu-btn" type="button" data-menu-toggle aria-label="Menu" aria-expanded="false">☰</button>
@@ -62,7 +62,7 @@
     <h3>Template library</h3>
     <p>The starter designs include a welcome letter, a product launch, an order follow-up and a win-back. They demonstrate image blocks, buttons and footers, and can be edited freely.</p>
     <h3>List previews</h3>
-    <p>The Email templates list is a gallery: every card renders the real message in an iframe (the shipped file fallback for uncustomised system emails), with its category, status and quick actions. Banners use the same gallery layout.</p>
+    <p>The Email templates list is a gallery: every card renders the real message in a sandboxed iframe scaled to fit its preview box (the shipped file fallback for uncustomised system emails), with its category, status and quick actions. Banners use the same gallery layout with a styled preview stage.</p>
     <h3>Campaigns</h3>
     <p>Campaign Studio uses the same blocks and adds sender identity, tracking switches, a test send and queueing. The delivery worker drains the queue, so the browser never blocks on an SMTP call.</p>
 
@@ -83,7 +83,7 @@
     <h3>Telemetry</h3>
     <p>Impressions are deduplicated per session with a cache key, clicks redirect through the tracked URL, and the list shows impressions, clicks and CTR per banner. Impression and click events are stored as rows for deeper analysis.</p>
     <h3>Starter templates</h3>
-    <p><code>seed_banners</code> adds a launch bar, a studio-letter popup, a video-drop popup and a sale slide-in, all inactive. Open one, change the copy, activate it.</p>
+    <p><code>seed_site</code> adds a library of 15+ starter banners: announcement bars, studio-letter popups, project enquiry and product launch popups, video-drop popups with a sample reel, slide-ins and shop sale templates, all inactive. Open one, change the copy, activate it. Email Studio also seeds 20+ starter designs with image, product card, callout and multi-column blocks.</p>
   </div>
 </div>
 </main>

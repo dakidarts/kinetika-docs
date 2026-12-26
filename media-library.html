@@ -22,7 +22,7 @@
     <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA <span style="font-family:var(--font-body);font-weight:400;font-size:.62rem;letter-spacing:.2em;color:var(--faint)">DOCS</span></a>
     <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Manual</a><a href="content-studio.html">Studio</a><a href="commerce.html">Commerce</a><a href="licensing.html">Licensing</a><a href="deployment.html">Deployment</a><a href="reference.html">Reference</a></nav>
     <div class="docs-top-actions">
-      <span class="docs-version">v1.1.0</span>
+      <span class="docs-version">v1.3.0</span>
       <button class="docs-search-btn" type="button" data-search-open aria-label="Search documentation"><span aria-hidden="true">⌕</span> Search <span class="kbd">⌘K</span></button>
       <a class="btn btn--solid btn--small" href="https://dakidarts.com/shop/kinetika" target="_blank" rel="noopener">Buy</a>
       <button class="docs-menu-btn" type="button" data-menu-toggle aria-label="Menu" aria-expanded="false">☰</button>
@@ -41,17 +41,25 @@
     <p>Uploads are SHA-256 hashed first: a file already in the library is reported instead of stored twice. Images get a WebP thumbnail variant; <code>media_regenerate</code> rebuilds missing or forced thumbnails.</p>
     <h3>Detail drawer</h3>
     <p>Clicking a card opens the right-side drawer, powered by the media JSON API.</p>
+    <figure class="shot shot--wide" style="margin:1rem 0"><img src="assets/shots/space-media-drawer.jpg" alt="Media detail drawer with preview, telemetry and actions" loading="lazy"><figcaption>Media library · detail drawer</figcaption><button type="button" data-lightbox="assets/shots/space-media-drawer.jpg" data-caption="Media detail drawer" aria-label="Open screenshot"></button></figure>
     <ul>
-      <li><strong>Preview</strong> of the asset or its kind icon, plus quick actions: copy URL, open, download, replace file and regenerate thumbnail.</li>
-      <li><strong>Metadata</strong>: title, alt text, caption, credits, comma-separated tags, folder and focal point X/Y.</li>
+      <li><strong>Preview</strong> with click-to-zoom lightbox, plus quick actions: copy URL, open, download, replace file and regenerate variants.</li>
+      <li><strong>Metadata</strong>: title, alt text, caption, credits, comma-separated tags, folder, focal point X/Y and the public visibility toggle.</li>
       <li><strong>Telemetry</strong>: filename, MIME type, dimensions, size, storage backend and CDN state, checksum, focal point, variant count, usage count, uploader, created and updated timestamps, public flag.</li>
-      <li><strong>Used in</strong>: the MediaUsage rows that reference the asset.</li>
+      <li><strong>Files &amp; sizes</strong>: responsive <code>thumb</code>, <code>card</code> and <code>large</code> WebP variants with lightbox preview links.</li>
+      <li><strong>Used in</strong>: clickable MediaUsage rows from page blocks, page social images, banners, email templates, campaigns and site branding.</li>
+      <li><strong>Activity</strong>: the asset's audit trail (uploads, edits, replacements, trash, restores).</li>
       <li><strong>Actions</strong>: save, move to trash, restore and delete permanently.</li>
     </ul>
+    <h3>Folders</h3>
+    <p>Create, rename and delete folders from the Folders drawer on the Media page. Deleting a folder keeps its files in the library, unfiled. The folder selector in the filter bar and upload drawer filters and assigns assets.</p>
     <h3>Trash and restore</h3>
     <p>Deleting moves an asset to the trash (<code>deleted_at</code>), keeping its files and references. Trashed assets disappear from pickers and the grid; the Trash filter restores them. Permanent delete is refused while a usage row still points at the asset.</p>
+    <h3 id="storage-settings">Storage settings</h3>
+    <p>Space → Settings → Storage configures public media at runtime without a redeploy: local disk or S3-compatible storage, bucket, region, endpoint, encrypted access keys, CloudFront domain, path prefix, cache-control max-age, distribution id and CDN-only mode. The status card has <strong>Test connection</strong>, <strong>Sync local media to CDN</strong> and <strong>Invalidate CloudFront</strong> actions plus the last test/sync result.</p>
+    <figure class="shot shot--wide" style="margin:1rem 0"><img src="assets/shots/space-storage.jpg" alt="Storage settings with S3 and CloudFront controls" loading="lazy"><figcaption>Space → Settings → Storage</figcaption><button type="button" data-lightbox="assets/shots/space-storage.jpg" data-caption="Storage settings" aria-label="Open screenshot"></button></figure>
     <h3>Storage backends</h3>
-    <p><code>public_media</code> is S3 when <code>AWS_STORAGE_BUCKET_NAME</code> is set, otherwise <code>MEDIA_ROOT/public/</code> on local disk. Private uploads (deliverables, resumes, ticket attachments) use a private filesystem storage that refuses to expose a URL; they are served only by authorised views.</p>
+    <p><code>public_media</code> resolves through the runtime wrapper: S3 + CloudFront when configured (in Settings or by <code>AWS_*</code> environment) otherwise <code>MEDIA_ROOT/public/</code> on local disk. Private uploads (deliverables, resumes, ticket attachments) use a private filesystem storage that refuses to expose a URL; they are served only by authorised views.</p>
     <h3>S3 and CloudFront</h3>
     <ul>
       <li><code>AWS_CLOUDFRONT_DOMAIN</code> becomes the public media domain; without it the S3 bucket URL is used.</li>

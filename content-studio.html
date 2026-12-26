@@ -22,7 +22,7 @@
     <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA <span style="font-family:var(--font-body);font-weight:400;font-size:.62rem;letter-spacing:.2em;color:var(--faint)">DOCS</span></a>
     <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Manual</a><a href="content-studio.html" aria-current="page">Studio</a><a href="commerce.html">Commerce</a><a href="licensing.html">Licensing</a><a href="deployment.html">Deployment</a><a href="reference.html">Reference</a></nav>
     <div class="docs-top-actions">
-      <span class="docs-version">v1.1.0</span>
+      <span class="docs-version">v1.3.0</span>
       <button class="docs-search-btn" type="button" data-search-open aria-label="Search documentation"><span aria-hidden="true">⌕</span> Search <span class="kbd">⌘K</span></button>
       <a class="btn btn--solid btn--small" href="https://dakidarts.com/shop/kinetika" target="_blank" rel="noopener">Buy</a>
       <button class="docs-menu-btn" type="button" data-menu-toggle aria-label="Menu" aria-expanded="false">☰</button>
@@ -64,11 +64,14 @@
       <li><strong>SEO title</strong> – the search and social headline. 30–60 characters is the target.</li>
       <li><strong>Meta description</strong> – the snippet under the title. 70–160 characters is the target.</li>
       <li><strong>Social image</strong> – chosen from the media library and saved as the page's OG image.</li>
-      <li><strong>Hide from search engines</strong> – the <code>noindex</code> switch.</li>
+      <li><strong>Canonical URL</strong> – optional override; blank uses the live page URL.</li>
+      <li><strong>Hide from search engines</strong> – the <code>noindex</code> switch, plus sitemap and site-search inclusion toggles.</li>
       <li>A <strong>search result preview</strong> (URL, title, description) and an <strong>Open Graph card</strong> show how the page will look when shared.</li>
       <li>The <strong>checklist</strong> scores title length, description length, social image, indexability and content, as a 0–100 badge on the tab.</li>
     </ul>
-    <p>SEO title and description are translatable per language. On the public site the page's <code>og_image</code> feeds <code>og:image</code> and <code>twitter:image</code>, so the social card is the image you picked in the Studio.</p>
+    <p>SEO title and description are translatable per language and the public page renders the localized values. The page's <code>og_image</code> feeds <code>og:image</code> and <code>twitter:image</code>, so the social card is the image you picked in the Studio.</p>
+    <h3 id="theme-rail">Theme rail</h3>
+    <p>The fourth left-rail tab edits the site theme without leaving the page: preset, display and body fonts, radius and the dark/light colour tokens. Saving posts to <code>/space/api/cms/theme/</code> and reloads the draft preview so the public site and console reflect the change immediately. The full Appearance settings remain one click away.</p>
     <h3>Publishing</h3>
     <p>Publishing snapshots the document, creates a revision and marks the page live. The public URL keeps serving the previous snapshot while you keep editing the draft.</p>
     <h3>API</h3>

@@ -65,7 +65,7 @@ def layout(slug, title, description, content, active=""):
     <a class="docs-brand" href="index.html"><span>KIN</span>ETIKA <span style="font-family:var(--font-body);font-weight:400;font-size:.62rem;letter-spacing:.2em;color:var(--faint)">DOCS</span></a>
     <nav class="docs-nav" id="docs-nav" aria-label="Documentation">{nav}</nav>
     <div class="docs-top-actions">
-      <span class="docs-version">v1.1.0</span>
+      <span class="docs-version">v1.3.0</span>
       <button class="docs-search-btn" type="button" data-search-open aria-label="Search documentation"><span aria-hidden="true">⌕</span> Search <span class="kbd">⌘K</span></button>
       <a class="btn btn--solid btn--small" href="https://dakidarts.com/shop/kinetika" target="_blank" rel="noopener">Buy</a>
       <button class="docs-menu-btn" type="button" data-menu-toggle aria-label="Menu" aria-expanded="false">☰</button>
@@ -156,7 +156,7 @@ MANUAL_GROUPS = [
 HOME = f"""
 <section class="docs-hero">
   <div class="shell">
-    <span class="mono-label">KINETIKA · Documentation · v1.1.0</span>
+    <span class="mono-label">KINETIKA · Documentation · v1.3.0</span>
     <div class="docs-hero__grid">
       <div>
         <h1>THE MANUAL<br>FOR <em>MOTION</em>.</h1>
@@ -234,17 +234,24 @@ HOME = f"""
       {shot("public-journal", "Journal")}
       {shot("space-pages", "Space · pages")}
       {shot("space-media", "Space · media library")}
+      {shot("space-media-drawer", "Media detail drawer")}
       {shot("space-email-studio", "Email Studio", "wide")}
+      {shot("space-email-templates", "Email templates gallery")}
+      {shot("space-banner-studio", "Banner Studio")}
+      {shot("space-storage", "Storage settings")}
+      {shot("account", "Customer account area")}
       {shot("space-analytics", "Analytics")}
       {shot("space-orders", "Orders")}
     </div>''')}
-{section("05", "Recently upgraded", "NEW IN <em>1.1</em>.", "The surfaces that changed most in the latest cut, each with the manual page that covers it.", '''
+{section("05", "Recently upgraded", "NEW IN <em>1.3</em>.", "The surfaces that changed most in the latest cut, each with the manual page that covers it.", '''
     <div class="grid grid--3">
       <a class="tile tile--link" href="email-studio.html#email-studio"><span class="chip">New</span><h3>Email Studio</h3><p>A block-based WYSIWYG editor for templates and campaigns, with a media picker, merge tags, live preview and a source override.</p><span class="num">Every system email is editable →</span></a>
       <a class="tile tile--link" href="email-studio.html#banner-studio"><span class="chip">New</span><h3>Banner Studio</h3><p>Banners, popups and slide-ins with image and video blocks, popup timing, live preview and starter templates.</p><span class="num">Open the Banner Studio manual →</span></a>
       <a class="tile tile--link" href="media-library.html"><span class="chip">New</span><h3>Media library</h3><p>A right-side detail drawer with telemetry, trash and restore, S3 + CloudFront sync and a CDN-only mode.</p><span class="num">Read the media manual →</span></a>
       <a class="tile tile--link" href="content-studio.html#seo-panel"><span class="chip">New</span><h3>SEO rail</h3><p>Search and social previews, an OG image wired to the page meta and a live checklist inside the Content Studio.</p><span class="num">See the Studio SEO panel →</span></a>
       <a class="tile tile--link" href="commerce.html#customer-account-area"><span class="chip">New</span><h3>Account area</h3><p>An identity hero, grouped navigation and a profile photo editor across the customer account pages.</p><span class="num">Visit the account section →</span></a>
+      <a class="tile tile--link" href="media-library.html#storage-settings"><span class="chip">New</span><h3>Storage settings</h3><p>Runtime S3 + CloudFront configuration with encrypted keys, connection test, media sync and invalidation from Space.</p><span class="num">Open the storage manual →</span></a>
+      <a class="tile tile--link" href="content-studio.html#theme-rail"><span class="chip">New</span><h3>Theme rail</h3><p>Edit the design tokens from the Content Studio left rail and watch the preview refresh live.</p><span class="num">See the Studio Theme rail →</span></a>
     </div>''', surface=True)}
 """
 
@@ -254,7 +261,7 @@ FEATURES = f"""
     <div class="grid grid--2">
       <div class="tile"><h3>Block registry</h3><p>40+ section types defined once in Python and rendered from templates. The inspector is generated from the same schema.</p></div>
       <div class="tile"><h3>Draft → publish snapshots</h3><p>Editing never leaks to the public site. Publishing copies the document, writes a revision and updates the live page.</p></div>
-      <div class="tile"><h3>SEO rail</h3><p>Search and social previews, title and description length checks, an OG image and a live score in the left rail. <a href="content-studio.html#seo-panel">Read the SEO section</a>.</p></div>
+      <div class="tile"><h3>SEO &amp; theme rails</h3><p>Search and social previews, canonical/sitemap/search controls, a live score, and theme token editing right in the left rail. <a href="content-studio.html#seo-panel">Read the SEO section</a>.</p></div>
       <div class="tile"><h3>Shared media picker</h3><p>The same paginated library API powers the Studio, Email Studio and Banner Studio image fields: search, upload and select.</p></div>
     </div>
     <div class="shots" style="margin-top:1rem">
@@ -285,7 +292,7 @@ FEATURES = f"""
       <div class="tile"><h3>Dark + light</h3><p>Both themes are token-driven for the public site and Space.</p></div>
       <div class="tile"><h3>Six languages</h3><p>en / fr / es / de / pt / ar with RTL support and manual translations.</p></div>
       <div class="tile"><h3>Media + CDN</h3><p>Local in development, S3 + CloudFront in production. Detail drawer, trash and restore, <code>media_sync_cdn</code> and a CDN-only mode. <a href="media-library.html">Read the media manual</a>.</p></div>
-      <div class="tile"><h3>Tested</h3><p>441 automated tests (426 unit/integration + 15 browser E2E) across CMS, commerce, webhooks, licensing, permissions and public pages.</p></div>
+      <div class="tile"><h3>Tested</h3><p>542 automated tests (523 unit/integration + 19 browser E2E) across CMS, commerce, webhooks, licensing, permissions and public pages.</p></div>
     </div>''')}
 """
 
@@ -352,11 +359,14 @@ CONTENT_STUDIO = f"""
       <li><strong>SEO title</strong> – the search and social headline. 30–60 characters is the target.</li>
       <li><strong>Meta description</strong> – the snippet under the title. 70–160 characters is the target.</li>
       <li><strong>Social image</strong> – chosen from the media library and saved as the page's OG image.</li>
-      <li><strong>Hide from search engines</strong> – the <code>noindex</code> switch.</li>
+      <li><strong>Canonical URL</strong> – optional override; blank uses the live page URL.</li>
+      <li><strong>Hide from search engines</strong> – the <code>noindex</code> switch, plus sitemap and site-search inclusion toggles.</li>
       <li>A <strong>search result preview</strong> (URL, title, description) and an <strong>Open Graph card</strong> show how the page will look when shared.</li>
       <li>The <strong>checklist</strong> scores title length, description length, social image, indexability and content, as a 0–100 badge on the tab.</li>
     </ul>
-    <p>SEO title and description are translatable per language. On the public site the page's <code>og_image</code> feeds <code>og:image</code> and <code>twitter:image</code>, so the social card is the image you picked in the Studio.</p>
+    <p>SEO title and description are translatable per language and the public page renders the localized values. The page's <code>og_image</code> feeds <code>og:image</code> and <code>twitter:image</code>, so the social card is the image you picked in the Studio.</p>
+    <h3 id="theme-rail">Theme rail</h3>
+    <p>The fourth left-rail tab edits the site theme without leaving the page: preset, display and body fonts, radius and the dark/light colour tokens. Saving posts to <code>/space/api/cms/theme/</code> and reloads the draft preview so the public site and console reflect the change immediately. The full Appearance settings remain one click away.</p>
     <h3>Publishing</h3>
     <p>Publishing snapshots the document, creates a revision and marks the page live. The public URL keeps serving the previous snapshot while you keep editing the draft.</p>
     <h3>API</h3>
@@ -399,7 +409,7 @@ EMAIL_STUDIO = f"""
     <h3>Template library</h3>
     <p>The starter designs include a welcome letter, a product launch, an order follow-up and a win-back. They demonstrate image blocks, buttons and footers, and can be edited freely.</p>
     <h3>List previews</h3>
-    <p>The Email templates list is a gallery: every card renders the real message in an iframe (the shipped file fallback for uncustomised system emails), with its category, status and quick actions. Banners use the same gallery layout.</p>
+    <p>The Email templates list is a gallery: every card renders the real message in a sandboxed iframe scaled to fit its preview box (the shipped file fallback for uncustomised system emails), with its category, status and quick actions. Banners use the same gallery layout with a styled preview stage.</p>
     <h3>Campaigns</h3>
     <p>Campaign Studio uses the same blocks and adds sender identity, tracking switches, a test send and queueing. The delivery worker drains the queue, so the browser never blocks on an SMTP call.</p>
 
@@ -420,7 +430,7 @@ EMAIL_STUDIO = f"""
     <h3>Telemetry</h3>
     <p>Impressions are deduplicated per session with a cache key, clicks redirect through the tracked URL, and the list shows impressions, clicks and CTR per banner. Impression and click events are stored as rows for deeper analysis.</p>
     <h3>Starter templates</h3>
-    <p><code>seed_banners</code> adds a launch bar, a studio-letter popup, a video-drop popup and a sale slide-in, all inactive. Open one, change the copy, activate it.</p>
+    <p><code>seed_site</code> adds a library of 15+ starter banners: announcement bars, studio-letter popups, project enquiry and product launch popups, video-drop popups with a sample reel, slide-ins and shop sale templates, all inactive. Open one, change the copy, activate it. Email Studio also seeds 20+ starter designs with image, product card, callout and multi-column blocks.</p>
   </div>
 </div>
 """
@@ -438,17 +448,25 @@ MEDIA_LIBRARY = f"""
     <p>Uploads are SHA-256 hashed first: a file already in the library is reported instead of stored twice. Images get a WebP thumbnail variant; <code>media_regenerate</code> rebuilds missing or forced thumbnails.</p>
     <h3>Detail drawer</h3>
     <p>Clicking a card opens the right-side drawer, powered by the media JSON API.</p>
+    <figure class="shot shot--wide" style="margin:1rem 0"><img src="{SHOTS}/space-media-drawer.jpg" alt="Media detail drawer with preview, telemetry and actions" loading="lazy"><figcaption>Media library · detail drawer</figcaption><button type="button" data-lightbox="{SHOTS}/space-media-drawer.jpg" data-caption="Media detail drawer" aria-label="Open screenshot"></button></figure>
     <ul>
-      <li><strong>Preview</strong> of the asset or its kind icon, plus quick actions: copy URL, open, download, replace file and regenerate thumbnail.</li>
-      <li><strong>Metadata</strong>: title, alt text, caption, credits, comma-separated tags, folder and focal point X/Y.</li>
+      <li><strong>Preview</strong> with click-to-zoom lightbox, plus quick actions: copy URL, open, download, replace file and regenerate variants.</li>
+      <li><strong>Metadata</strong>: title, alt text, caption, credits, comma-separated tags, folder, focal point X/Y and the public visibility toggle.</li>
       <li><strong>Telemetry</strong>: filename, MIME type, dimensions, size, storage backend and CDN state, checksum, focal point, variant count, usage count, uploader, created and updated timestamps, public flag.</li>
-      <li><strong>Used in</strong>: the MediaUsage rows that reference the asset.</li>
+      <li><strong>Files &amp; sizes</strong>: responsive <code>thumb</code>, <code>card</code> and <code>large</code> WebP variants with lightbox preview links.</li>
+      <li><strong>Used in</strong>: clickable MediaUsage rows from page blocks, page social images, banners, email templates, campaigns and site branding.</li>
+      <li><strong>Activity</strong>: the asset's audit trail (uploads, edits, replacements, trash, restores).</li>
       <li><strong>Actions</strong>: save, move to trash, restore and delete permanently.</li>
     </ul>
+    <h3>Folders</h3>
+    <p>Create, rename and delete folders from the Folders drawer on the Media page. Deleting a folder keeps its files in the library, unfiled. The folder selector in the filter bar and upload drawer filters and assigns assets.</p>
     <h3>Trash and restore</h3>
     <p>Deleting moves an asset to the trash (<code>deleted_at</code>), keeping its files and references. Trashed assets disappear from pickers and the grid; the Trash filter restores them. Permanent delete is refused while a usage row still points at the asset.</p>
+    <h3 id="storage-settings">Storage settings</h3>
+    <p>Space → Settings → Storage configures public media at runtime without a redeploy: local disk or S3-compatible storage, bucket, region, endpoint, encrypted access keys, CloudFront domain, path prefix, cache-control max-age, distribution id and CDN-only mode. The status card has <strong>Test connection</strong>, <strong>Sync local media to CDN</strong> and <strong>Invalidate CloudFront</strong> actions plus the last test/sync result.</p>
+    <figure class="shot shot--wide" style="margin:1rem 0"><img src="{SHOTS}/space-storage.jpg" alt="Storage settings with S3 and CloudFront controls" loading="lazy"><figcaption>Space → Settings → Storage</figcaption><button type="button" data-lightbox="{SHOTS}/space-storage.jpg" data-caption="Storage settings" aria-label="Open screenshot"></button></figure>
     <h3>Storage backends</h3>
-    <p><code>public_media</code> is S3 when <code>AWS_STORAGE_BUCKET_NAME</code> is set, otherwise <code>MEDIA_ROOT/public/</code> on local disk. Private uploads (deliverables, resumes, ticket attachments) use a private filesystem storage that refuses to expose a URL; they are served only by authorised views.</p>
+    <p><code>public_media</code> resolves through the runtime wrapper: S3 + CloudFront when configured (in Settings or by <code>AWS_*</code> environment) otherwise <code>MEDIA_ROOT/public/</code> on local disk. Private uploads (deliverables, resumes, ticket attachments) use a private filesystem storage that refuses to expose a URL; they are served only by authorised views.</p>
     <h3>S3 and CloudFront</h3>
     <ul>
       <li><code>AWS_CLOUDFRONT_DOMAIN</code> becomes the public media domain; without it the S3 bucket URL is used.</li>

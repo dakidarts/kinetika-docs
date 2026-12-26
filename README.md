@@ -26,9 +26,9 @@ It is an independent repository from the application itself. The Django product 
 
 ## Highlights
 
-- **Content Studio manual** - pages, blocks, drafts and publishing, template parts, translations, the editor API and the new **SEO rail**.
-- **Email & Banner Studio** - the block-based email editor, system email overrides, the media picker, merge tags, popups, video banners and the template libraries.
-- **Media library** - uploads, variants, the detail drawer, trash and restore, **S3 + CloudFront** sync and **CDN-only** deployments.
+- **Content Studio manual** - pages, blocks, drafts and publishing, template parts, translations, the editor API, the **SEO rail** (canonical, sitemap/search, localized SEO) and the **Theme rail**.
+- **Email & Banner Studio** - the block-based WYSIWYG email editor, 20+ starter templates, system email overrides, media picker, merge tags, popup/video banners and styled template previews.
+- **Media library** - uploaded variants (thumb/card/large), folders, the rich detail drawer, usage links, activity, trash and restore, **runtime S3 + CloudFront settings**, sync and **CDN-only** deployments.
 - **Commerce** - products, cart, checkout, Stripe / PayPal / Flutterwave, webhooks, downloads, refunds, coupons, the billing portal and the redesigned customer account area.
 - **Licensing & editions** - Dakidarts LicenseHub enforcement, the Codester edition and the read-only demo.
 - **Deployment** - the Dakidarts VPS layout, gunicorn on 8063, nginx hosts and the scheduler.
@@ -46,6 +46,14 @@ It is an independent repository from the application itself. The Django product 
 | Public home | Shop detail |
 | --- | --- |
 | [<img src="assets/shots/public-home.jpg" alt="Public home" width="420">](index.html) | [<img src="assets/shots/public-product.jpg" alt="Shop product" width="420">](commerce.html) |
+
+| Banner Studio | Storage settings |
+| --- | --- |
+| [<img src="assets/shots/space-banner-studio.jpg" alt="Banner Studio" width="420">](email-studio.html) | [<img src="assets/shots/space-storage.jpg" alt="Storage settings" width="420">](media-library.html) |
+
+| Email templates | Account area |
+| --- | --- |
+| [<img src="assets/shots/space-email-templates.jpg" alt="Email templates gallery" width="420">](email-studio.html) | [<img src="assets/shots/account.jpg" alt="Account area" width="420">](commerce.html) |
 
 The full gallery lives on the [documentation home page](index.html).
 

@@ -7,7 +7,7 @@
  {
   "title": "Overview",
   "url": "index.html",
-  "text": "KINETIKA · Documentation · v1.1.0 THE MANUAL FOR MOTION . Everything you need to install, run and customise the KINETIKA studio platform: the Content Studio, the shop, the services workspace, email, support, analytics and the Space console. Read the manual See"
+  "text": "KINETIKA · Documentation · v1.3.0 THE MANUAL FOR MOTION . Everything you need to install, run and customise the KINETIKA studio platform: the Content Studio, the shop, the services workspace, email, support, analytics and the Space console. Read the manual See"
  },
  {
   "title": "Features",
@@ -210,6 +210,16 @@
   "text": "Account area"
  },
  {
+  "title": "Storage settings",
+  "url": "index.html",
+  "text": "Storage settings"
+ },
+ {
+  "title": "Theme rail",
+  "url": "index.html",
+  "text": "Theme rail"
+ },
+ {
   "title": "Block registry",
   "url": "index.html",
   "text": "Block registry"
@@ -220,9 +230,9 @@
   "text": "Draft → publish snapshots"
  },
  {
-  "title": "SEO rail",
+  "title": "SEO &amp; theme rails",
   "url": "index.html",
-  "text": "SEO rail"
+  "text": "SEO &amp; theme rails"
  },
  {
   "title": "Shared media picker",
@@ -428,6 +438,11 @@
   "title": "Detail drawer",
   "url": "index.html",
   "text": "Detail drawer"
+ },
+ {
+  "title": "Folders",
+  "url": "index.html",
+  "text": "Folders"
  },
  {
   "title": "Trash and restore",
